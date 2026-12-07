@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Respiro – Prevenção e conscientização</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            fundo: '#151817',
+            cartao: '#1e2321',
+            borda: '#2a302d',
+            fogo: '#ff5a2c',
+          },
+        },
+      },
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/vue@3.4.21/dist/vue.global.prod.js"></script>
+</head>
+<body class="bg-fundo text-white font-sans antialiased">
+  <div id="app">
+    <!-- Cabeçalho com logo e menu -->
+    <header class="border-b border-borda">
+      <div class="mx-auto flex max-w-5xl items-center justify-between px-5 py-4">
+        <a href="Home.html" class="flex items-center" aria-label="Projeto Respiro — início">
+          <img src="assets/img/Marca.png" alt="Projeto Respiro" class="h-9 w-auto" />
+        </a>
+
+        <nav class="hidden gap-6 text-xs sm:flex">
+          <a v-for="item in menu" :key="item.nome" :href="item.href"
+             class="pb-1 transition-colors"
+             :class="item.ativo ? 'border-b-2 border-fogo text-white' : 'text-white/60 hover:text-white'">
+            {{ item.nome }}
+          </a>
+        </nav>
+
+        <a href="#contato"
+           class="flex items-center gap-2 rounded-md border border-white/20 px-3 py-1.5 text-xs font-medium hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-fogo">
+          Como ajudar
+          <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg>
+        </a>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-5xl px-5 pb-24">
+      <!-- Hero -->
+      <section id="prevencao" class="pt-10">
+        <p class="text-[10px] font-semibold uppercase tracking-wider text-fogo">Prevenção e conscientização</p>
+        <h1 class="mt-3 text-3xl font-bold sm:text-4xl">O fogo pode ser evitado.</h1>
+        <p class="mt-3 max-w-xl text-xs leading-relaxed text-white/70">
+          Pequenas atitudes podem impedir grandes incêndios. Conheça as medidas de prevenção e saiba como proteger o meio ambiente e a população.
+        </p>
+
+        <figure class="mt-6">
+          <div class="relative h-64 overflow-hidden rounded-2xl bg-gradient-to-br from-[#3b2a20] via-[#7a3416] to-[#ff5a2c]/60 sm:h-96">
+            <!-- Se a foto não carregar, o degradê de fundo fica visível -->
+            <img :src="imagemHero" alt="Combate a incêndio em área de vegetação"
+                 class="h-full w-full object-cover"
+                 @error="$event.target.style.display = 'none'" />
+          </div>
+          <figcaption class="mt-3 text-[11px] text-white/50">Combate a incêndio em área de vegetação.</figcaption>
+        </figure>
+      </section>
+
+      <!-- Como prevenir -->
+      <section class="mt-10">
+        <h2 class="text-2xl font-bold">Como prevenir as queimadas?</h2>
+        <p class="mt-4 max-w-2xl text-xs leading-relaxed text-white/70">
+          A prevenção depende de atitudes responsáveis que ajudam a evitar incêndios, proteger a vegetação e reduzir os riscos para a população.
+        </p>
+
+        <div class="mt-8 grid gap-5 md:grid-cols-2">
+          <article v-for="cartao in cartoes" :key="cartao.titulo"
+                   class="rounded-2xl bg-cartao p-6 md:min-h-[150px]">
+            <div class="flex items-center gap-4">
+              <span class="h-7 w-7 shrink-0 text-fogo" v-html="icons[cartao.icone]"></span>
+              <h3 class="text-sm font-semibold">{{ cartao.titulo }}</h3>
+            </div>
+            <p class="mt-4 text-[11px] leading-relaxed text-white/70">{{ cartao.texto }}</p>
+          </article>
+        </div>
+
+        <!-- Cartões largos -->
+        <div class="mt-5 space-y-5">
+          <article v-for="cartao in cartoesLargos" :key="cartao.titulo" class="rounded-2xl bg-cartao p-6">
+            <div class="flex items-center gap-4">
+              <span class="h-7 w-7 shrink-0 text-fogo" v-html="icons[cartao.icone]"></span>
+              <h3 class="text-sm font-semibold">{{ cartao.titulo }}</h3>
+            </div>
+            <p class="mt-4 text-[11px] leading-relaxed text-white/70">{{ cartao.texto }}</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Em caso de incêndio -->
+      <section class="mt-14">
+        <h2 class="text-2xl font-bold">O que fazer em caso de incêndio?</h2>
+        <p class="mt-4 max-w-xl text-xs leading-relaxed text-white/70">
+          Ao identificar um incêndio em uma área de vegetação ou terreno, entre em contato com os serviços de emergência para que as equipes responsáveis possam atuar e evitar que as chamas se espalhem.
+        </p>
+
+        <div class="mt-8 grid gap-5 md:grid-cols-2">
+          <a v-for="emergencia in emergencias" :key="emergencia.nome" :href="'tel:' + emergencia.numero"
+             class="flex flex-col items-center rounded-2xl bg-cartao px-6 py-9 text-center transition-colors hover:bg-[#252b28] focus:outline-none focus-visible:ring-2 focus-visible:ring-fogo">
+            <div class="flex items-center gap-3">
+              <span class="h-7 w-7 text-fogo" v-html="icons[emergencia.icone]"></span>
+              <span class="text-xl font-bold uppercase sm:text-2xl">{{ emergencia.nome }} - {{ emergencia.numero }}</span>
+            </div>
+            <p class="mt-3 text-[11px] text-white/70">{{ emergencia.descricao }}</p>
+          </a>
+        </div>
+      </section>
+
+      <!-- Encerramento -->
+      <section id="contato" class="mt-14">
+        <h2 class="text-xl font-bold">O futuro também depende das nossas atitudes.</h2>
+        <p class="mt-3 text-[11px] text-white/70">
+          Evitar queimadas é cuidar da natureza, proteger vidas e preservar o lugar onde vivemos. Cada atitude consciente faz diferença.
+        </p>
+        <p class="mt-6 text-sm font-semibold text-fogo">
+          Juntos, podemos manter o fogo longe e a vida em primeiro lugar.
+        </p>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const { createApp } = Vue;
+
+    // Ícones em SVG, todos no mesmo estilo de contorno
+    const montarIcone = (corpo) =>
+      `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="h-full w-full">${corpo}</svg>`;
+
+    createApp({
+      data() {
+        return {
+          imagemHero: 'queimada.jpg', // caminho da foto principal
+          menu: [
+            { nome: 'Início', href: 'Home.html', ativo: false },
+            { nome: 'Impactos', href: 'impactos.html', ativo: false },
+            { nome: 'Prevenção', href: 'prevencao.html', ativo: true },
+            { nome: 'Sobre', href: 'Home.html#sobre', ativo: false },
+          ],
+          icons: {
+            chama: montarIcone('<path d="M12 3c1 3 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9Z"/>'),
+            lixeira: montarIcone('<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>'),
+            arvore: montarIcone('<path d="M12 21v-6M12 3l-5 6h3l-4 5h12l-4-5h3l-5-6ZM7 14l-3 4h16l-3-4"/>'),
+            raio: montarIcone('<path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/>'),
+            lampada: montarIcone('<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3Z"/>'),
+            megafone: montarIcone('<path d="M3 10v4h4l9 5V5L7 10H3ZM19 9a4 4 0 0 1 0 6M7 14l1 5h3"/>'),
+            escudo: montarIcone('<path d="M12 3 5 6v5c0 5 3 8 7 10 4-2 7-5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/>'),
+          },
+          cartoes: [
+            {
+              icone: 'lixeira',
+              titulo: 'Descarte correto de resíduos',
+              texto: 'Nunca queime lixo, entulho ou restos de poda. A queima desses materiais pode provocar incêndios e liberar fumaça e substâncias prejudiciais à saúde e ao meio ambiente. Procure utilizar os serviços adequados de coleta e descarte.',
+            },
+            {
+              icone: 'arvore',
+              titulo: 'Limpeza e manutenção de terrenos',
+              texto: 'Mantenha terrenos limpos e conservados, evitando o acúmulo de lixo, folhas secas e materiais inflamáveis. A manutenção desses espaços ajuda a diminuir a possibilidade de propagação do fogo.',
+            },
+            {
+              icone: 'raio',
+              titulo: 'Segurança das instalações elétricas',
+              texto: 'Instalações elétricas precisam estar em boas condições e passar por manutenção adequada. Problemas na rede elétrica e situações de risco próximas à vegetação podem contribuir para o surgimento de incêndios.',
+            },
+            {
+              icone: 'chama',
+              titulo: 'Armazenamento de materiais inflamáveis',
+              texto: 'Produtos e materiais inflamáveis devem ser armazenados em locais apropriados e seguros, longe de fontes de calor e de situações que possam provocar sua combustão.',
+            },
+          ],
+          cartoesLargos: [
+            {
+              icone: 'lampada',
+              titulo: 'Educação ambiental',
+              texto: 'Compartilhar informações, conscientizar a comunidade e incentivar atitudes responsáveis são formas de fortalecer a prevenção e proteger os espaços naturais.',
+            },
+            {
+              icone: 'megafone',
+              titulo: 'Denuncie queimadas irregulares',
+              texto: 'Comunicações também podem ser feitas à SEMURB e à Ouvidoria Municipal.',
+            },
+          ],
+          emergencias: [
+            {
+              icone: 'chama',
+              nome: 'Bombeiros',
+              numero: '193',
+              descricao: 'Combate a incêndios e atendimento de emergências.',
+            },
+            {
+              icone: 'escudo',
+              nome: 'Defesa Civil',
+              numero: '199',
+              descricao: 'Atendimento de situações de risco e proteção da população.',
+            },
+          ],
+        };
+      },
+    }).mount('#app');
+  </script>
+</body>
+</html>

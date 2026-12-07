@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="respiro">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Projeto Respiro — informação e consciência sobre queimadas no Brasil." />
+  <title>Projeto Respiro — O fogo deixa marcas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+    /* Paleta do site (mesmos nomes usados nas outras páginas) */
+      @theme {
+        --font-sans: "Inter", system-ui, sans-serif;
+        --color-fundo: #131614;
+        --color-cartao: #1c211d;
+        --color-borda: #343933;
+        --color-suave: #b7bcb2;
+        --color-apagado: #a5a9a0;
+        --color-creme: #f1f0e8;
+        --color-fogo: #ff7349;
+      }
+
+      :root {
+        color-scheme: dark;
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        background: var(--color-fundo);
+        color: var(--color-creme);
+      }
+
+      /* esconde o conteúdo até o Vue terminar de montar a página */
+      [v-cloak] {
+        display: none;
+      }
+
+      /* largura padrão do conteúdo de cada seção */
+      .container-secao {
+        width: min(100% - 2rem, 81rem);
+        margin-inline: auto;
+      }
+
+      /* textinho laranja em maiúsculas que fica acima dos títulos */
+      .etiqueta {
+        font-size: 0.75rem;
+        font-weight: 600;
+        line-height: 1rem;
+        letter-spacing: 0.1em;
+        color: var(--color-fogo);
+      }
+
+      .titulo-secao {
+        font-size: clamp(2.4rem, 5vw, 3.5rem);
+        font-weight: 700;
+        line-height: 1.08;
+        letter-spacing: -0.03em;
+      }
+
+      .texto-grande {
+        font-size: 1.125rem;
+        line-height: 1.75rem;
+        color: var(--color-suave);
+      }
+
+      .linha-fina { border-color: var(--color-borda); }
+      .grade-hero { min-height: 850px; }
+      .arte-impactos { aspect-ratio: 524 / 460; }
+      .arte-impactos > img { object-position: center; }
+
+      @media (min-width: 768px) {
+        .container-secao { width: min(100% - 5rem, 81rem); }
+      }
+
+      .barra-progresso {
+        color: #ff7349 !important;
+        accent-color: #ff7349;
+      }
+    </style>
+</head>
+
+<body>
+  <div id="app" v-cloak>
+    <header id="inicio" class="relative overflow-hidden bg-fundo">
+
+      <div class="container-secao relative z-20 flex h-[88px] items-center justify-between border-b linha-fina">
+        <a href="Home.html" class="flex items-center" aria-label="Projeto Respiro — início">
+          <img src="assets/img/Marca.png" alt="Projeto Respiro" class="h-10 w-auto" />
+        </a>
+
+        <nav class="hidden items-center gap-9 text-sm md:flex" aria-label="Navegação principal">
+          <a v-for="link in linksMenu" :key="link.nome" :href="link.href"
+            class="text-suave transition-colors hover:text-creme"
+            :class="{ 'font-semibold !text-creme': link.href === 'Home.html' }">{{ link.nome }}</a>
+        </nav>
+
+        <a href="prevencao.html"
+          class="btn hidden h-11 min-h-11 rounded-none border-borda bg-transparent px-5 text-creme hover:border-fogo hover:bg-fogo hover:text-fundo md:inline-flex">
+          Como ajudar <span aria-hidden="true">↗</span>
+        </a>
+
+        <button class="btn btn-square rounded-none border-borda bg-transparent text-creme md:hidden"
+          aria-label="Abrir menu" :aria-expanded="menuAberto" @click="menuAberto = !menuAberto">
+          <span class="text-xl">{{ menuAberto ? "×" : "☰" }}</span>
+        </button>
+      </div>
+
+      <nav v-if="menuAberto" class="container-secao relative z-30 grid border-b linha-fina bg-fundo py-5 md:hidden">
+        <a v-for="link in linksMenu" :key="link.nome" :href="link.href" class="border-b linha-fina py-3 text-suave"
+          @click="menuAberto = false">{{ link.nome }}</a>
+      </nav>
+
+      <div
+        class="grade-hero container-secao relative z-10 grid items-center gap-10 pb-24 pt-12 lg:grid-cols-[0.82fr_1.38fr] lg:py-7">
+        <div class="relative z-20 max-w-lg lg:-mt-4">
+          <h1 class="font-extrabold text-[clamp(4rem,8vw,7rem)] leading-[0.93] tracking-[-0.06em]">
+            O fogo<br />deixa<br /><span class="text-fogo">marcas.</span>
+          </h1>
+          <p class="mt-10 max-w-md text-base leading-6 text-suave">
+            As queimadas ameaçam a natureza, afetam nossa saúde e transformam paisagens.
+            Conhecer seus impactos é o primeiro passo para proteger o que ainda temos.
+          </p>
+          <div class="mt-8 flex flex-wrap items-center gap-6">
+            <a href="#indicadores"
+              class="btn h-13 min-h-13 rounded-none border-fogo bg-fogo px-6 text-fundo hover:border-creme hover:bg-creme">Entenda
+              o problema <span>→</span></a>
+            <a href="prevencao.html" class="font-semibold text-sm text-creme hover:text-fogo">Como prevenir
+              <span>↗</span></a>
+          </div>
+        </div>
+
+        <figure class="relative min-h-[390px] overflow-hidden lg:min-h-[635px]">
+          <img src="assets/img/Imagem-e-sobreposicoes.png" alt="Incêndio florestal avançando por uma mata"
+            class="absolute inset-0 h-full w-full object-cover" />
+          <div class="absolute right-6 top-6 flex items-center gap-2 text-[10px] font-bold uppercase">
+            <span class="h-2 w-2 bg-fogo"></span> O impacto do fogo
+          </div>
+          <figcaption class="absolute bottom-6 right-6 text-right text-[10px] text-suave">
+            <strong class="block text-xs text-creme">Incêndio florestal · EUA, 2025</strong>
+            U.S. Forest Service / Wikimedia Commons
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="container-secao relative z-20 grid border-t linha-fina py-5 text-sm sm:grid-cols-3">
+        <a href="impactos.html" class="py-2 font-semibold"><span class="mr-3 text-xs tracking-widest text-fogo">01
+            /</span>Meio ambiente</a>
+        <a href="impactos.html" class="py-2 font-semibold"><span class="mr-3 text-xs tracking-widest text-fogo">02
+            /</span>Saúde e sociedade</a>
+        <a href="prevencao.html" class="py-2 font-semibold"><span class="mr-3 text-xs tracking-widest text-fogo">03
+            /</span>Prevenção</a>
+      </div>
+    </header>
+
+    <main>
+      <section id="indicadores" class="bg-fundo py-20 md:py-24">
+        <div class="container-secao">
+          <div class="text-center">
+            <p class="etiqueta">A DIMENSÃO DO PROBLEMA</p>
+            <h2 class="titulo-secao mt-2">O problema em números.</h2>
+            <p class="texto-grande mx-auto mt-3 max-w-xl">Por trás de cada área queimada, há ecossistemas e vidas
+              afetadas. Os dados ajudam a entender a escala do problema.</p>
+          </div>
+
+          <div class="mt-14 grid border-y linha-fina md:grid-cols-3">
+            <article v-for="(indicador, indice) in indicadores" :key="indicador.nome"
+              class="px-5 py-8 text-center md:py-6"
+              :class="{ 'border-t md:border-l md:border-t-0 linha-fina': indice > 0 }">
+              <p class="etiqueta !text-apagado">{{ indicador.nome }}</p>
+              <p class="font-extrabold mt-2 text-[clamp(3.3rem,6vw,4.5rem)] leading-[1.1] tracking-[-0.04em]"
+                :class="indice === 0 ? 'text-fogo' : 'text-creme'">
+                {{ indicador.valor }}<span v-if="indicador.sufixo" class="text-fogo">{{ indicador.sufixo }}</span>
+              </p>
+              <p class="mx-auto mt-2 max-w-[16rem] leading-6 text-suave">{{ indicador.descricao }}</p>
+            </article>
+          </div>
+
+          <div class="mx-auto mt-8 max-w-4xl space-y-4">
+            <div v-for="barra in comparacao" :key="barra.nome">
+              <div class="mb-2 flex justify-between text-sm">
+                <span class="text-suave">{{ barra.nome }}</span>
+                <span class="font-semibold" :class="barra.atual ? 'text-fogo' : 'text-creme'">{{ barra.valor }}</span>
+              </div>
+              <progress class="progress barra-progresso h-2 w-full rounded-none bg-borda" :value="barra.percentual"
+                max="100">
+              </progress>
+            </div>
+          </div>
+
+          <p class="mt-12 border-t linha-fina pt-5 text-center text-xs leading-5 text-apagado">Fonte: MapBiomas Fogo ·
+            Relatório Anual do Fogo 2024 (jun. 2025). Valores arredondados.</p>
+        </div>
+      </section>
+
+      <section id="impactos" class="bg-fundo py-20 md:py-24">
+        <div class="container-secao">
+          <p class="etiqueta">IMPACTOS DAS QUEIMADAS</p>
+          <h2 class="titulo-secao mt-3">Além das chamas.</h2>
+          <div class="mt-12 grid gap-12 lg:grid-cols-[1fr_1.4fr]">
+            <div class="arte-impactos relative overflow-hidden border linha-fina bg-cartao">
+              <img src="assets/img/Paisagem queimada (1).png" alt="Árvore e vegetação afetadas pelas queimadas"
+                class="absolute inset-0 h-full w-full object-cover" />
+              <div
+                class="pointer-events-none absolute inset-0 bg-gradient-to-t from-cartao via-transparent to-transparent">
+              </div>
+              <div class="absolute inset-x-6 bottom-6">
+                <p class="etiqueta">MARCAS DO FOGO</p>
+                <p class="font-semibold mt-2 text-2xl leading-8">O fogo passa.<br />As consequências ficam.</p>
+              </div>
+            </div>
+            <div>
+              <article v-for="(impacto, indice) in impactos" :key="impacto.titulo"
+                class="grid grid-cols-[2.5rem_1fr] gap-6 border-t linha-fina py-6">
+                <span class="font-semibold pt-1 text-sm text-fogo">0{{ indice + 1 }}</span>
+                <div>
+                  <h3 class="font-semibold text-2xl leading-8">{{ impacto.titulo }}</h3>
+                  <p class="mt-1 max-w-xl leading-6 text-suave">{{ impacto.descricao }}</p>
+                </div>
+              </article>
+              <a href="#causas"
+                class="btn mt-1 h-12 min-h-12 rounded-none border-borda bg-transparent px-4 text-creme hover:border-fogo hover:bg-fogo hover:text-fundo">Conheça
+                as causas <span>→</span></a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="causas" class="bg-fundo py-20 md:py-24">
+        <div class="container-secao">
+          <p class="etiqueta">CAUSAS DAS QUEIMADAS</p>
+          <h2 class="titulo-secao mt-3">Por que isso acontece?</h2>
+          <p class="texto-grande mt-3">Entender como o fogo começa e o que favorece sua propagação é essencial para
+            prevenir incêndios.</p>
+
+          <div class="mt-12 grid border-y linha-fina bg-cartao lg:grid-cols-2">
+            <article v-for="(causa, indice) in causas" :key="causa.chamada" class="relative p-7 md:p-8"
+              :class="{ 'border-t lg:border-l lg:border-t-0 linha-fina': indice > 0 }">
+              <img :src="causa.imagem" alt="" class="absolute right-7 top-7 h-28 w-36 object-contain" />
+              <p class="etiqueta">{{ causa.chamada }}</p>
+              <h3 class="font-bold mt-3 max-w-xs text-4xl leading-[1.2] tracking-[-0.02em]" v-html="causa.titulo"></h3>
+              <div class="mt-10 space-y-5">
+                <div v-for="item in causa.itens" :key="item.titulo" class="border-t linha-fina pt-4">
+                  <h4 class="font-semibold text-xl">{{ item.titulo }}</h4>
+                  <p class="mt-1 max-w-md leading-6 text-suave">{{ item.texto }}</p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="monitoramento" class="bg-fundo py-20 md:py-24">
+        <div class="container-secao grid items-center gap-12 lg:grid-cols-[20rem_1fr]">
+          <div>
+            <p class="etiqueta">MONITORAMENTO</p>
+            <h2 class="titulo-secao mt-3">O fogo pelo <span class="text-fogo">Brasil.</span></h2>
+            <p class="texto-grande mt-4">As queimadas não afetam todas as regiões da mesma forma. Explore o território
+              brasileiro e entenda como o fogo se distribui pelo país.</p>
+          </div>
+
+          <div class="border linha-fina bg-cartao">
+            <div class="grid gap-3 border-b linha-fina p-4 md:grid-cols-3">
+              <select v-model="filtros.estado"
+                class="select h-12 w-full rounded-none border-borda bg-fundo text-suave focus:outline-fogo">
+                <option>Todos os estados</option>
+                <option>Acre</option>
+                <option>Mato Grosso</option>
+                <option>Pará</option>
+              </select>
+              <select v-model="filtros.bioma"
+                class="select h-12 w-full rounded-none border-borda bg-fundo text-suave focus:outline-fogo">
+                <option>Todos os biomas</option>
+                <option>Amazônia</option>
+                <option>Cerrado</option>
+                <option>Pantanal</option>
+              </select>
+              <select v-model="filtros.periodo"
+                class="select h-12 w-full rounded-none border-borda bg-fundo text-suave focus:outline-fogo">
+                <option>Selecionar período</option>
+                <option>2024</option>
+                <option>2023</option>
+              </select>
+            </div>
+            <div class="relative min-h-[430px] overflow-hidden p-8 md:min-h-[520px]">
+              <div class="absolute left-6 top-5 text-center text-xs tracking-widest text-apagado">N<br /><span
+                  class="text-lg">↑</span></div>
+              <img src="assets/img/respiro/mapa-brasil-focos.webp" alt="Mapa do Brasil com focos de calor ilustrativos"
+                class="mx-auto h-[390px] w-[86%] object-contain md:h-[470px]" />
+              <div class="absolute bottom-5 left-6 space-y-2 text-sm text-suave">
+                <p class="flex items-center gap-2"><img src="assets/img/respiro/icone-alerta.png" alt=""
+                    class="h-3.5 w-3.5" /> Foco de calor</p>
+                <p class="flex items-center gap-2"><span class="h-3.5 w-3.5 border border-borda bg-borda"></span> Limite
+                  estadual</p>
+              </div>
+              <div class="join join-vertical absolute bottom-5 right-5">
+                <button class="btn join-item btn-square rounded-none border-borda bg-fundo text-lg"
+                  aria-label="Aproximar">+</button>
+                <button class="btn join-item btn-square rounded-none border-borda bg-fundo text-lg"
+                  aria-label="Afastar">−</button>
+              </div>
+            </div>
+            <div class="flex flex-wrap justify-between gap-2 border-t linha-fina p-4 text-xs text-apagado">
+              <span>Dados demonstrativos · sem atualização em tempo real</span><span>Base cartográfica
+                simplificada</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="prevencao" class="bg-fundo py-20 md:py-24">
+        <div class="container-secao">
+          <p class="etiqueta">PREVENÇÃO</p>
+          <h2 class="titulo-secao mt-3">A mudança começa com <span class="text-fogo">você.</span></h2>
+          <p class="texto-grande mt-3">Atitudes simples ajudam a evitar incêndios e a proteger a natureza e as pessoas.
+          </p>
+
+          <div class="mt-12 border-b linha-fina">
+            <article v-for="(dica, indice) in dicas" :key="dica.titulo"
+              class="grid items-center gap-4 border-t linha-fina py-6 md:grid-cols-[4rem_1.2fr_1.7fr_3rem] md:gap-6">
+              <span class="font-semibold text-sm text-fogo">0{{ indice + 1 }} /</span>
+              <h3 class="font-semibold text-xl md:text-2xl">{{ dica.titulo }}</h3>
+              <p class="leading-6 text-suave">{{ dica.texto }}</p>
+              <img :src="dica.icone" alt="" class="h-11 w-11 object-contain" />
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="bg-fogo py-20 text-fundo md:py-24">
+        <div class="container-secao grid items-center gap-12 lg:grid-cols-[1.7fr_1fr]">
+          <div>
+            <p class="etiqueta !text-fundo">FAÇA PARTE DA MUDANÇA</p>
+            <h2 class="font-extrabold mt-4 text-[clamp(3.2rem,6vw,4.5rem)] leading-[1.08] tracking-[-0.04em]">O futuro
+              não pode<br />virar cinzas.</h2>
+          </div>
+          <div class="border-t border-fundo/30 pt-8 lg:border-l lg:border-t-0 lg:pl-12 lg:pt-0">
+            <p class="text-lg leading-7">Leve essa informação adiante. Compartilhe esta página e ajude mais pessoas a
+              prevenir as queimadas.</p>
+            <button
+              class="btn mt-5 h-12 min-h-12 rounded-none border-fundo bg-fundo px-5 text-creme hover:border-creme hover:bg-creme hover:text-fundo"
+              @click="compartilharPagina">
+              {{ textoBotao }} <img src="assets/49b14.svg" alt="" class="h-5 w-5" />
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="sobre" class="bg-fundo py-14">
+      <div class="container-secao">
+        <div class="grid gap-12 pb-12 md:grid-cols-[1.2fr_1.4fr_1fr]">
+          <div>
+            <a href="Home.html" class="flex items-center">
+              <img src="assets/img/respiro/marca-respiro.webp" alt="Projeto Respiro" class="h-12 w-auto" />
+            </a>
+            <p class="mt-5 max-w-sm leading-6 text-suave">Informação e consciência para proteger a natureza e construir
+              um futuro longe das queimadas.</p>
+          </div>
+          <div>
+            <p class="etiqueta !text-apagado">EXPLORE A PÁGINA</p>
+            <div class="mt-4 grid grid-cols-2 gap-y-3">
+              <a v-for="link in linksRodape" :key="link.nome" :href="link.href" class="hover:text-fogo">{{ link.nome
+                }}</a>
+            </div>
+          </div>
+          <div>
+            <p class="etiqueta !text-apagado">PARA SABER MAIS</p>
+            <div class="mt-4 space-y-3">
+              <a href="https://brasil.mapbiomas.org/iniciativas-e-produtos/fogo/monitor-do-fogo/" target="_blank"
+                rel="noreferrer" class="block hover:text-fogo">MapBiomas Fogo ↗</a>
+              <a href="https://data.inpe.br/queimadas/portal/" target="_blank" rel="noreferrer"
+                class="block hover:text-fogo">Programa Queimadas — INPE ↗</a>
+            </div>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-5 border-t linha-fina pt-7 text-sm text-apagado">
+          <p>© 2026 Projeto Respiro.</p>
+          <a href="#inicio" class="font-semibold flex items-center gap-4 text-creme">Voltar ao topo <span
+              class="grid h-12 w-12 place-items-center border linha-fina">↑</span></a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/vue@3.4.21/dist/vue.global.prod.js"></script>
+  <script>
+    const { createApp } = Vue;
+
+    createApp({
+      data() {
+        return {
+          // controle do menu no celular
+          menuAberto: false,
+
+          // texto do botão de compartilhar (muda quando o link é copiado)
+          textoBotao: "Compartilhar esta causa",
+
+          // filtros do mapa (por enquanto só guardam a opção escolhida)
+          filtros: {
+            estado: "Todos os estados",
+            bioma: "Todos os biomas",
+            periodo: "Selecionar período"
+          },
+
+          linksMenu: [
+            { nome: "Início", href: "Home.html" },
+            { nome: "Impactos", href: "impactos.html" },
+            { nome: "Prevenção", href: "prevencao.html" },
+            { nome: "Sobre", href: "Home.html#sobre" }
+          ],
+
+          linksRodape: [
+            { nome: "Início", href: "Home.html" },
+            { nome: "Causas", href: "#causas" },
+            { nome: "Indicadores", href: "#indicadores" },
+            { nome: "Monitoramento", href: "#monitoramento" },
+            { nome: "Impactos", href: "impactos.html" },
+            { nome: "Prevenção", href: "prevencao.html" }
+          ],
+
+          // números da seção "O problema em números"
+          indicadores: [
+            { nome: "ÁREA QUEIMADA", valor: "30 milhões", sufixo: "", descricao: "de hectares atingidos pelo fogo no Brasil em 2024." },
+            { nome: "AUMENTO DA ÁREA QUEIMADA", valor: "+62", sufixo: "%", descricao: "acima da média anual registrada nas últimas quatro décadas." },
+            { nome: "VEGETAÇÃO NATIVA", valor: "72,7", sufixo: "%", descricao: "da área queimada em 2024 era vegetação nativa." }
+          ],
+
+          // barras de comparação (percentual é o tamanho da barra, de 0 a 100)
+          comparacao: [
+            { nome: "Média histórica anual (1985–2024)", valor: "18,5 mi ha", percentual: 61.7, atual: false },
+            { nome: "2024", valor: "30 mi ha", percentual: 100, atual: true }
+          ],
+
+          impactos: [
+            { titulo: "Meio ambiente", descricao: "A perda de habitats ameaça a biodiversidade e compromete a recuperação dos ecossistemas." },
+            { titulo: "Saúde humana", descricao: "A fumaça e as partículas no ar agravam problemas respiratórios e afetam a qualidade de vida." },
+            { titulo: "Sociedade e economia", descricao: "Incêndios ameaçam moradias, meios de subsistência e a segurança das comunidades." }
+          ],
+
+          causas: [
+            {
+              chamada: "01 / IGNIÇÃO",
+              titulo: "O que inicia<br>o fogo.",
+              imagem: "assets/img/respiro/causa-foco-incendio.webp",
+              itens: [
+                { titulo: "Ações humanas", texto: "Uso irregular do fogo, queima de resíduos e incêndios acidentais ou intencionais." },
+                { titulo: "Causas naturais", texto: "Raios também podem iniciar incêndios, sobretudo quando a vegetação está seca." }
+              ]
+            },
+            {
+              chamada: "02 / PROPAGAÇÃO",
+              titulo: "O que faz o fogo<br>avançar.",
+              imagem: "assets/img/respiro/causa-vento-vegetacao.webp",
+              itens: [
+                { titulo: "Calor e baixa umidade", texto: "Períodos de seca deixam a vegetação mais inflamável e favorecem a propagação das chamas." },
+                { titulo: "Ventos e material combustível", texto: "Ventos espalham brasas; folhas, galhos e capim seco alimentam o avanço do fogo." }
+              ]
+            }
+          ],
+
+          dicas: [
+            { titulo: "Não queime lixo ou vegetação", texto: "Utilize formas adequadas de descarte e limpeza, sem recorrer ao fogo.", icone: "assets/img/respiro/icone-nao-queimar.webp" },
+            { titulo: "Evite faíscas e brasas", texto: "Não descarte cigarros acesos ou brasas, especialmente perto de vegetação seca.", icone: "assets/img/respiro/icone-alerta.png" },
+            { titulo: "Comunique focos de incêndio", texto: "Ao perceber um incêndio, mantenha distância e acione o Corpo de Bombeiros.", icone: "assets/img/respiro/icone-celular.png" },
+            { titulo: "Proteja a vegetação nativa", texto: "Preserve áreas verdes e apoie iniciativas de recuperação ambiental e conscientização.", icone: "assets/img/respiro/icone-vegetacao.png" }
+          ]
+        };
+      },
+
+      methods: {
+        // Usa o compartilhamento do celular; no computador, copia o link da página
+        async compartilharPagina() {
+          try {
+            if (navigator.share) {
+              await navigator.share({
+                title: document.title,
+                text: "O futuro não pode virar cinzas.",
+                url: location.href
+              });
+            } else {
+              await navigator.clipboard.writeText(location.href);
+              this.textoBotao = "Link copiado";
+              setTimeout(() => { this.textoBotao = "Compartilhar esta causa"; }, 2200);
+            }
+          } catch (erro) {
+            // AbortError = a pessoa fechou a janela de compartilhar, não é erro de verdade
+            if (erro.name !== "AbortError") this.textoBotao = "Não foi possível compartilhar";
+          }
+        }
+      }
+    }).mount("#app");
+  </script>
+</body>
+
+</html>
