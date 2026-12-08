@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplicativo Respiro | Projeto futuro</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.24/dist/full.min.css" rel="stylesheet">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body class="bg-[#131614] text-[#f1f0e8] font-['Inter']">
+
+    <!-- CABEÇALHO -->
+    <header class="border-b border-[#343933]">
+        <div class="navbar max-w-[1296px] mx-auto px-6 lg:px-0 min-h-[88px]">
+
+            <div class="navbar-start">
+                <a href="index.html" class="flex items-center">
+                    <img src="assets/img/Marca.png" alt="Respiro" class="w-32">
+                </a>
+            </div>
+
+            <div class="navbar-center hidden lg:flex">
+                <nav class="flex items-center gap-9 text-sm text-[#b7bcb2]">
+                    <a href="index.html" class="hover:text-[#ff7349] transition-colors">Início</a>
+                    <a href="impactos.html" class="hover:text-[#ff7349] transition-colors">Impactos</a>
+                    <a href="prevencao.html" class="hover:text-[#ff7349] transition-colors">Prevenção</a>
+                    <a href="sobre.html" class="hover:text-[#ff7349] transition-colors">Sobre</a>
+                </nav>
+            </div>
+
+            <div class="navbar-end gap-3">
+                <a href="prevencao.html"
+                    class="btn btn-sm bg-transparent border border-[#ff7349] text-[#f1f0e8] hover:bg-[#ff7349] hover:text-[#131614] rounded-none px-4">
+                    Como ajudar <span>↗</span>
+                </a>
+
+                <div class="dropdown dropdown-end lg:hidden">
+                    <label tabindex="0" class="btn btn-ghost text-[#f1f0e8]">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </label>
+
+                    <ul tabindex="0"
+                        class="menu dropdown-content mt-3 z-50 p-3 shadow bg-[#1c211d] border border-[#343933] rounded-none w-52">
+                        <li><a href="index.html">Início</a></li>
+                        <li><a href="impactos.html">Impactos</a></li>
+                        <li><a href="prevencao.html">Prevenção</a></li>
+                        <li><a href="sobre.html">Sobre</a></li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </header>
+
+
+    <main>
+
+        <!-- 01. APRESENTAÇÃO DO APLICATIVO -->
+        <section class="max-w-[1296px] mx-auto px-6 lg:px-0 pt-16 lg:pt-[72px] pb-16">
+
+            <div class="grid lg:grid-cols-[1fr_496px] gap-12 items-center">
+
+                <!-- Texto principal -->
+                <div class="flex flex-col gap-4">
+
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-[#ff7349]"></span>
+                        <span class="text-[#ff7349] text-xs font-semibold tracking-[1.2px]">
+                            PROJETO FUTURO
+                        </span>
+                    </div>
+
+                    <h1 class="text-4xl lg:text-[56px] leading-tight lg:leading-[64px] tracking-[-1.68px] font-bold">
+                        Um aplicativo contra
+                        <span class="block text-[#ff7349]">
+                            as queimadas urbanas.
+                        </span>
+                    </h1>
+
+                    <p class="text-[#b7bcb2] text-base lg:text-lg leading-7 max-w-[752px]">
+                        O projeto Respiro propõe um aplicativo para conectar moradores e equipes públicas.
+                        A ideia é facilitar o registro de focos de incêndio e ajudar os bairros a se prevenir.
+                    </p>
+
+                </div>
+
+
+                <!-- Mapa ilustrativo -->
+                <div class="bg-[#1c211d] border border-[#343933]">
+
+                    <div class="flex justify-between items-center px-5 py-4 border-b border-[#343933]">
+                        <span class="text-sm font-semibold">Mapa de risco</span>
+                        <span class="text-xs text-[#b7bcb2]">VISUALIZAÇÃO ILUSTRATIVA</span>
+                    </div>
+
+                    <div class="p-4">
+
+                        <svg viewBox="0 0 496 212" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+
+                            <rect width="496" height="212" fill="#1c211d" />
+
+                            <!-- Quadras -->
+                            <g fill="#29312b" stroke="#465047" stroke-width="1">
+                                <rect x="20" y="20" width="90" height="55" rx="3" />
+                                <rect x="125" y="20" width="90" height="55" rx="3" />
+                                <rect x="230" y="20" width="90" height="55" rx="3" />
+                                <rect x="335" y="20" width="135" height="55" rx="3" />
+
+                                <rect x="20" y="90" width="90" height="55" rx="3" />
+                                <rect x="125" y="90" width="90" height="55" rx="3" />
+                                <rect x="230" y="90" width="90" height="55" rx="3" />
+                                <rect x="335" y="90" width="135" height="55" rx="3" />
+
+                                <rect x="20" y="160" width="90" height="35" rx="3" />
+                                <rect x="125" y="160" width="90" height="35" rx="3" />
+                                <rect x="230" y="160" width="90" height="35" rx="3" />
+                                <rect x="335" y="160" width="135" height="35" rx="3" />
+                            </g>
+
+                            <!-- Ruas -->
+                            <g stroke="#131614" stroke-width="8">
+                                <path d="M115 0V212" />
+                                <path d="M220 0V212" />
+                                <path d="M325 0V212" />
+                                <path d="M0 82H496" />
+                                <path d="M0 152H496" />
+                            </g>
+
+                            <!-- Área de atenção -->
+                            <circle cx="282" cy="108" r="43" fill="#ff7349" opacity="0.08" />
+                            <circle cx="282" cy="108" r="29" fill="#ff7349" opacity="0.13" />
+                            <circle cx="282" cy="108" r="16" fill="#ff7349" opacity="0.2" />
+                            <circle cx="282" cy="108" r="5" fill="#ff7349" />
+
+                            <!-- Outros pontos -->
+                            <circle cx="145" cy="122" r="8" fill="#ff7349" opacity="0.8" />
+                            <circle cx="400" cy="48" r="6" fill="#ff7349" opacity="0.8" />
+
+                            <circle cx="145" cy="122" r="15" stroke="#ff7349" stroke-opacity="0.4" fill="none" />
+                            <circle cx="400" cy="48" r="12" stroke="#ff7349" stroke-opacity="0.4" fill="none" />
+
+                        </svg>
+
+                    </div>
+
+                    <div class="px-5 py-3 border-t border-[#343933] flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-[#ff7349]"></span>
+                        <span class="text-xs text-[#b7bcb2]">Área de atenção ilustrativa</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Funcionalidades -->
+            <div class="mt-16">
+
+                <p class="text-xs text-[#b7bcb2] font-semibold tracking-[1.2px] mb-8">
+                    FUNCIONALIDADES PROPOSTAS
+                </p>
+
+                <div class="grid md:grid-cols-3 gap-6">
+
+                    <article class="bg-[#1c211d] border border-[#343933] p-6">
+                        <span class="text-sm text-[#ff7349] font-semibold">01 /</span>
+
+                        <h2 class="text-xl font-semibold mt-4 mb-3">
+                            Denúncia com localização
+                        </h2>
+
+                        <p class="text-sm text-[#b7bcb2] leading-6">
+                            Permitir que moradores registrem focos de incêndio, adicionando fotos
+                            e a localização para facilitar a identificação da ocorrência.
+                        </p>
+                    </article>
+
+
+                    <article class="bg-[#1c211d] border border-[#343933] p-6">
+                        <span class="text-sm text-[#ff7349] font-semibold">02 /</span>
+
+                        <h2 class="text-xl font-semibold mt-4 mb-3">
+                            Coleta de podas e entulhos
+                        </h2>
+
+                        <p class="text-sm text-[#b7bcb2] leading-6">
+                            Facilitar a solicitação de coleta de resíduos, oferecendo uma
+                            alternativa à queima de lixo e restos de vegetação.
+                        </p>
+                    </article>
+
+
+                    <article class="bg-[#1c211d] border border-[#343933] p-6">
+                        <span class="text-sm text-[#ff7349] font-semibold">03 /</span>
+
+                        <h2 class="text-xl font-semibold mt-4 mb-3">
+                            Mapa de risco e alertas
+                        </h2>
+
+                        <p class="text-sm text-[#b7bcb2] leading-6">
+                            Apresentar áreas que precisam de atenção e enviar avisos aos
+                            moradores em situações de maior risco de incêndio.
+                        </p>
+                    </article>
+
+                </div>
+
+            </div>
+
+
+            <!-- Aviso de disponibilidade -->
+            <div class="mt-9 bg-[#1c211d] border border-[#343933] px-5 py-4 flex items-center gap-3">
+                <span class="w-2 h-2 rounded-full bg-[#ff7349] shrink-0"></span>
+
+                <p class="text-sm text-[#b7bcb2]">
+                    O aplicativo ainda é uma proposta de projeto futuro e não está disponível para utilização.
+                </p>
+            </div>
+
+        </section>
+
+
+        <!-- 02. COMO A DENÚNCIA FUNCIONARIA -->
+        <section class="border-t border-[#343933]">
+
+            <div class="max-w-[1296px] mx-auto px-6 lg:px-0 py-16 lg:py-20">
+
+                <!-- Introdução -->
+                <div class="flex flex-col gap-3 mb-12">
+
+                    <span class="text-xs text-[#ff7349] font-semibold tracking-[1.2px]">
+                        APLICATIVO RESPIRO / DENÚNCIA
+                    </span>
+
+                    <h2 class="text-4xl lg:text-[56px] font-bold leading-tight tracking-[-1.68px]">
+                        Do relato ao encaminhamento.
+                    </h2>
+
+                    <p class="text-[#b7bcb2] text-base lg:text-lg leading-7 max-w-[840px]">
+                        A proposta é reunir informações sobre o foco de incêndio em um só lugar
+                        para ajudar as equipes públicas a localizar a ocorrência.
+                    </p>
+
+                </div>
+
+
+                <!-- Etapas e ficha -->
+                <div class="grid lg:grid-cols-[1fr_424px] gap-8">
+
+                    <!-- Etapas -->
+                    <div>
+
+                        <div class="border-t border-[#343933] py-5 flex gap-5">
+
+                            <span class="text-sm text-[#ff7349] font-semibold shrink-0">
+                                01 /
+                            </span>
+
+                            <div>
+                                <h3 class="text-xl lg:text-2xl font-semibold mb-1">
+                                    Registrar de um local seguro
+                                </h3>
+
+                                <p class="text-[#b7bcb2] text-base leading-6">
+                                    Se for seguro, o morador poderia incluir uma foto, marcar
+                                    o ponto pelo GPS e indicar o tipo de foco: lixo, terreno
+                                    baldio ou área verde.
+                                </p>
+                            </div>
+
+                        </div>
+
+
+                        <div class="border-t border-[#343933] py-5 flex gap-5">
+
+                            <span class="text-sm text-[#ff7349] font-semibold shrink-0">
+                                02 /
+                            </span>
+
+                            <div>
+                                <h3 class="text-xl lg:text-2xl font-semibold mb-1">
+                                    Reunir relatos do mesmo foco
+                                </h3>
+
+                                <p class="text-[#b7bcb2] text-base leading-6">
+                                    O aplicativo agruparia registros próximos que possam indicar
+                                    a mesma ocorrência, evitando chamados duplicados.
+                                </p>
+                            </div>
+
+                        </div>
+
+
+                        <div class="border-y border-[#343933] py-5 flex gap-5">
+
+                            <span class="text-sm text-[#ff7349] font-semibold shrink-0">
+                                03 /
+                            </span>
+
+                            <div>
+                                <h3 class="text-xl lg:text-2xl font-semibold mb-1">
+                                    Avisar as equipes responsáveis
+                                </h3>
+
+                                <p class="text-[#b7bcb2] text-base leading-6">
+                                    A integração proposta enviaria alertas à Defesa Civil,
+                                    ao Corpo de Bombeiros e à Guarda Municipal para apoiar
+                                    a resposta em campo.
+                                </p>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Ficha ilustrativa -->
+                    <div class="bg-[#1c211d] border border-[#343933] p-6">
+
+                        <span class="text-xs text-[#ff7349] font-semibold tracking-[1.2px]">
+                            EXEMPLO ILUSTRATIVO
+                        </span>
+
+                        <h3 class="text-2xl font-semibold mt-4 mb-5">
+                            O que entraria no relato
+                        </h3>
+
+                        <div class="border-t border-[#343933] py-3">
+
+                            <p class="text-xs text-[#b7bcb2] font-semibold tracking-[1.2px] mb-1">
+                                TIPO DE FOCO
+                            </p>
+
+                            <p class="text-sm">
+                                Queimada em terreno baldio
+                            </p>
+
+                        </div>
+
+
+                        <div class="border-t border-[#343933] py-3">
+
+                            <p class="text-xs text-[#b7bcb2] font-semibold tracking-[1.2px] mb-1">
+                                LOCALIZAÇÃO
+                            </p>
+
+                            <p class="text-sm">
+                                Ponto marcado no mapa por GPS
+                            </p>
+
+                        </div>
+
+
+                        <div class="border-t border-[#343933] py-3">
+
+                            <p class="text-xs text-[#b7bcb2] font-semibold tracking-[1.2px] mb-1">
+                                FOTO
+                            </p>
+
+                            <p class="text-sm">
+                                Imagem do foco, feita à distância
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Aviso de emergência -->
+                <div
+                    class="mt-9 bg-[#1c211d] border border-[#343933] px-5 py-4 flex flex-col sm:flex-row sm:items-center gap-3">
+
+                    <span class="text-xs text-[#ff7349] font-semibold tracking-[1.2px] shrink-0">
+                        EMERGÊNCIA
+                    </span>
+
+                    <p class="text-sm text-[#b7bcb2]">
+                        Afaste-se do fogo e ligue 193. A denúncia pelo aplicativo não substituiria
+                        o atendimento de emergência.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- 03. PREVENÇÃO NO BAIRRO -->
+        <section class="border-t border-[#343933]">
+
+            <div class="max-w-[1296px] mx-auto px-6 lg:px-0 py-16 lg:py-20">
+
+                <!-- Introdução -->
+                <div class="flex flex-col gap-3 mb-12">
+
+                    <span class="text-xs text-[#ff7349] font-semibold tracking-[1.2px]">
+                        APLICATIVO RESPIRO / PREVENÇÃO
+                    </span>
+
+                    <h2 class="text-4xl lg:text-[56px] font-bold leading-tight tracking-[-1.68px]">
+                        Antes que o fogo comece.
+                    </h2>
+
+                    <p class="text-[#b7bcb2] text-base lg:text-lg leading-7 max-w-[840px]">
+                        Duas formas de agir antes de um foco de incêndio: avisar os moradores
+                        quando o risco subir e facilitar o descarte de resíduos sem recorrer à queima.
+                    </p>
+
+                </div>
+
+
+                <!-- Alertas e coleta -->
+                <div class="grid lg:grid-cols-2 gap-6">
+
+
+                    <!-- Avisos para o bairro -->
+                    <article class="bg-[#1c211d] border border-[#343933] p-7 flex flex-col gap-4">
+
+                        <span class="text-xs text-[#ff7349] font-semibold tracking-[1.2px]">
+                            01 / MAPA DE RISCO E ALERTAS
+                        </span>
+
+                        <h3 class="text-2xl font-semibold">
+                            Avisos para o seu bairro
+                        </h3>
+
+                        <p class="text-[#b7bcb2] text-base leading-6">
+                            O mapa de calor ajudaria a identificar áreas de maior atenção.
+                            Em dias de baixa umidade e vento forte, moradores dessas áreas
+                            poderiam receber alertas no celular com orientações e canais de emergência.
+                        </p>
+
+
+                        <!-- Exemplo de aviso -->
+                        <div class="bg-[#131614] border border-[#343933] p-4 mt-2">
+
+                            <span class="text-xs text-[#ff7349] font-semibold tracking-[1.2px]">
+                                EXEMPLO DE AVISO
+                            </span>
+
+                            <h4 class="text-sm font-semibold mt-2">
+                                Risco elevado de incêndio
+                            </h4>
+
+                            <p class="text-sm text-[#b7bcb2] leading-5 mt-2">
+                                Baixa umidade e ventos fortes. Evite queimar resíduos.
+                                Se houver incêndio, ligue 193.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- Descarte sem queima -->
+                    <article class="bg-[#1c211d] border border-[#343933] p-7 flex flex-col gap-4">
+
+                        <span class="text-xs text-[#ff7349] font-semibold tracking-[1.2px]">
+                            02 / COLETA AGENDADA
+                        </span>
+
+                        <h3 class="text-2xl font-semibold">
+                            Descarte sem queima
+                        </h3>
+
+                        <p class="text-[#b7bcb2] text-base leading-6">
+                            A proposta é que o morador possa solicitar à prefeitura a retirada
+                            gratuita de podas e entulhos, em vez de queimar os resíduos.
+                        </p>
+
+
+                        <!-- Exemplo de solicitação -->
+                        <div class="bg-[#131614] border border-[#343933] p-4 mt-2">
+
+                            <span class="text-xs text-[#ff7349] font-semibold tracking-[1.2px]">
+                                COMO SERIA A SOLICITAÇÃO
+                            </span>
+
+                            <h4 class="text-sm font-semibold mt-2">
+                                Informar o que precisa ser recolhido
+                            </h4>
+
+                            <p class="text-sm text-[#b7bcb2] leading-5 mt-2">
+                                Indicar o tipo de resíduo e o endereço, depois escolher
+                                uma data entre as opções oferecidas pela prefeitura.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+
+                <!-- Nota sobre a proposta -->
+                <div
+                    class="mt-9 bg-[#1c211d] border border-[#343933] px-5 py-4 flex flex-col sm:flex-row sm:items-center gap-3">
+
+                    <span class="text-xs text-[#ff7349] font-semibold tracking-[1.2px] shrink-0">
+                        PROJETO FUTURO
+                    </span>
+
+                    <p class="text-sm text-[#b7bcb2]">
+                        Os alertas e o agendamento ainda não estão disponíveis.
+                        A implantação dependeria de articulação com a prefeitura e os órgãos responsáveis.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- RODAPÉ -->
+    <footer class="border-t border-[#343933]">
+
+        <div class="max-w-[1296px] mx-auto px-6 lg:px-0 py-10">
+
+            <div class="flex flex-col md:flex-row justify-between gap-8">
+
+                <div>
+                    <a href="index.html">
+                        <img src="assets/img/Marca.png" alt="Respiro" class="w-32">
+                    </a>
+
+                    <p class="text-sm text-[#b7bcb2] mt-4 max-w-sm leading-6">
+                        Informação e conscientização para prevenir queimadas
+                        e proteger o meio ambiente.
+                    </p>
+                </div>
+
+
+                <div>
+                    <h3 class="text-sm font-semibold mb-4">
+                        Navegação
+                    </h3>
+
+                    <nav class="flex flex-col gap-3 text-sm text-[#b7bcb2]">
+                        <a href="index.html" class="hover:text-[#ff7349]">Início</a>
+                        <a href="impactos.html" class="hover:text-[#ff7349]">Impactos</a>
+                        <a href="prevencao.html" class="hover:text-[#ff7349]">Prevenção</a>
+                        <a href="sobre.html" class="hover:text-[#ff7349]">Sobre</a>
+                    </nav>
+                </div>
+
+            </div>
+
+            <div class="border-t border-[#343933] mt-10 pt-6">
+                <p class="text-xs text-[#b7bcb2]">
+                    © 2026 Respiro — Projeto de conscientização ambiental.
+                </p>
+            </div>
+
+        </div>
+
+    </footer>
+
+</body>
+
+</html>

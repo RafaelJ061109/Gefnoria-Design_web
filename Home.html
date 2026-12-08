@@ -1,645 +1,1404 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Projeto Respiro | O fogo deixa marcas</title>
+    <title>Respiro — O fogo deixa marcas</title>
 
-    <!-- Tailwind e DaisyUI -->
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- daisyUI -->
     <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.24/dist/full.min.css" rel="stylesheet">
+
+    <!-- Fonte Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <!-- Leaflet -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 
-    <!-- Fontes -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Vue -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+
+    <meta name="theme-color" content="#131614">
 </head>
 
-<body class="bg-[#10110f] text-[#f2f0e9] font-['DM_Sans']">
+<body class="bg-[#131614] text-[#f1f0e8] font-['Inter']">
 
-<div id="app">
+    <div id="app">
 
-    <!-- CABEÇALHO -->
-    <header class="navbar sticky top-0 z-50 min-h-[65px] border-b border-[#30312c] bg-[#10110f]/95 px-[5%]">
+        <!-- ======================================= -->
+        <!-- CABEÇALHO -->
+        <!-- ======================================= -->
 
-        <div class="navbar-start">
-            <a href="#inicio" class="flex items-center gap-2">
-                <span class="text-xl text-[#ff7048]">◈</span>
-                <span class="text-sm font-black tracking-[3px] text-[#ff7048]">RESPIRO</span>
-            </a>
-        </div>
+        <header class="absolute top-0 left-0 z-50 w-full px-6 md:px-[5%]">
 
-        <div class="navbar-center hidden md:flex">
-            <nav class="flex gap-8 text-xs text-[#c2c2b9]">
-                <a href="#inicio" class="transition hover:text-[#ff7048]">Início</a>
-                <a href="#impactos" class="transition hover:text-[#ff7048]">Impactos</a>
-                <a href="#prevencao" class="transition hover:text-[#ff7048]">Prevenção</a>
-                <a href="#sobre" class="transition hover:text-[#ff7048]">Sobre</a>
-            </nav>
-        </div>
+            <div class="h-[88px] flex items-center justify-between border-b border-[#343933]">
 
-        <div class="navbar-end">
-            <a href="#ajudar" class="btn btn-outline btn-sm hidden rounded-none border-[#62645c] text-white hover:border-[#ff7048] hover:bg-[#ff7048] hover:text-black sm:flex">
-                Como ajudar? →
-            </a>
+                <!-- Marca -->
+                <a href="index.html" class="flex items-center gap-3">
+                    <img src="assets/img/Marca.png" alt="Projeto Respiro" class="w-[132px] object-contain">
+                </a>
 
-            <div class="dropdown dropdown-end md:hidden">
-                <button tabindex="0" class="btn btn-ghost text-white">☰</button>
-                <ul tabindex="0" class="menu dropdown-content z-50 mt-3 w-48 rounded-box bg-[#20221e] p-2 shadow-xl">
-                    <li><a href="#inicio">Início</a></li>
-                    <li><a href="#impactos">Impactos</a></li>
-                    <li><a href="#prevencao">Prevenção</a></li>
-                    <li><a href="#sobre">Sobre</a></li>
-                    <li><a href="#ajudar">Como ajudar?</a></li>
-                </ul>
-            </div>
-        </div>
-    </header>
+                <!-- Menu -->
+                <nav class="hidden md:flex items-center gap-9 text-[14px]">
 
-    <main>
-
-        <!-- HERO -->
-        <section id="inicio" class="relative flex min-h-[570px] items-center overflow-hidden">
-
-            <img
-                src="assets/img/Imagem-e-sobreposicoes.png"
-                alt="Floresta com vegetação"
-                class="absolute inset-0 h-full w-full object-cover"
-            >
-
-            <div class="absolute inset-0 bg-gradient-to-r from-[#10110f] via-[#10110f]/90 to-[#10110f]/20"></div>
-            <div class="absolute inset-0 bg-gradient-to-t from-[#10110f] via-transparent to-transparent"></div>
-
-            <div class="relative z-10 mx-auto w-[90%] max-w-[1440px] py-24">
-                <div class="mb-5 text-[10px] font-extrabold uppercase tracking-[3px] text-[#ff7048]">
-                    O impacto do fogo
-                </div>
-
-                <h1 class="max-w-[650px] font-['Montserrat'] text-6xl font-black leading-[0.88] tracking-tight sm:text-8xl">
-                    O fogo<br>
-                    deixa<br>
-                    <span class="text-[#ff7048]">marcas.</span>
-                </h1>
-
-                <p class="mb-7 mt-7 max-w-[450px] text-sm leading-relaxed text-[#c0c0b7]">
-                    As queimadas ameaçam a natureza, afetam nossa saúde e transformam paisagens. Conhecer seus impactos é o primeiro passo para proteger o que ainda temos.
-                </p>
-
-                <div class="flex flex-wrap gap-3">
-                    <a href="#impactos" class="btn min-h-[42px] h-[42px] rounded-none border-none bg-[#ff7048] px-6 text-[11px] font-extrabold text-black hover:bg-[#ff8967]">
-                        Entenda os problemas →
+                    <a href="index.html" class="text-[#f1f0e8] font-semibold relative">
+                        Início
+                        <span class="absolute -bottom-[10px] left-0 w-full h-[2px] bg-[#ff7349]"></span>
                     </a>
 
-                    <a href="#prevencao" class="btn btn-outline min-h-[42px] h-[42px] rounded-none border-[#62645c] text-[11px] text-white hover:border-[#ff7048] hover:bg-[#ff7048] hover:text-black">
-                        Como prevenir?
+                    <a href="impactos.html" class="text-[#b7bcb2] hover:text-[#f1f0e8] transition-colors">
+                        Impactos
                     </a>
-                </div>
-            </div>
 
-            <div class="absolute bottom-6 right-[5%] z-10 text-right text-[9px] text-[#c3c3bb]">
-                Incêndio florestal · Fotografia ilustrativa<br>
-                Imagem: arquivo do projeto
-            </div>
-        </section>
-
-        <!-- NAVEGAÇÃO RÁPIDA -->
-        <div class="grid grid-cols-1 border-y border-[#30312c] sm:grid-cols-3">
-            <a href="#impactos" class="border-b border-[#30312c] px-[5%] py-5 text-[11px] text-[#c9c9c0] sm:border-b-0 sm:border-r">
-                <span class="mr-3 text-[#ff7048]">01 /</span> Meio ambiente
-            </a>
-            <a href="#impactos" class="border-b border-[#30312c] px-[5%] py-5 text-[11px] text-[#c9c9c0] sm:border-b-0 sm:border-r">
-                <span class="mr-3 text-[#ff7048]">02 /</span> Saúde e sociedade
-            </a>
-            <a href="#prevencao" class="px-[5%] py-5 text-[11px] text-[#c9c9c0]">
-                <span class="mr-3 text-[#ff7048]">03 /</span> Prevenção
-            </a>
-        </div>
-
-        <!-- INDICADORES -->
-        <section id="indicadores" class="mx-auto max-w-[1440px] px-[5%] py-20 text-center">
-
-            <div class="text-[10px] font-extrabold uppercase tracking-[3px] text-[#ff7048]">
-                A dimensão do problema
-            </div>
-
-            <h2 class="mt-4 font-['Montserrat'] text-4xl font-extrabold tracking-tight sm:text-5xl">
-                O problema em números.
-            </h2>
-
-            <p class="mx-auto mt-4 max-w-xl text-sm text-[#999b91]">
-                Por trás de cada área queimada, há ecossistemas e vidas afetadas. Os dados ajudam a entender a escala do problema.
-            </p>
-
-            <div class="mt-12 grid grid-cols-1 border-y border-[#30312c] sm:grid-cols-3">
-
-                <div class="border-b border-[#30312c] px-4 py-8 sm:border-b-0 sm:border-r">
-                    <div class="text-[9px] font-extrabold tracking-[2px] text-[#999b91]">ÁREA QUEIMADA</div>
-                    <div class="my-3 font-['Montserrat'] text-4xl font-black text-[#ff7048]">30 milhões</div>
-                    <p class="text-[11px] leading-relaxed text-[#b1b1a8]">
-                        de hectares atingidos pelo fogo<br>no Brasil em 2024.
-                    </p>
-                </div>
-
-                <div class="border-b border-[#30312c] px-4 py-8 sm:border-b-0 sm:border-r">
-                    <div class="text-[9px] font-extrabold tracking-[2px] text-[#999b91]">AUMENTO DA ÁREA QUEIMADA</div>
-                    <div class="my-3 font-['Montserrat'] text-4xl font-black text-[#ff7048]">+62%</div>
-                    <p class="text-[11px] leading-relaxed text-[#b1b1a8]">
-                        acima da média anual registrada<br>nas últimas quatro décadas.
-                    </p>
-                </div>
-
-                <div class="px-4 py-8">
-                    <div class="text-[9px] font-extrabold tracking-[2px] text-[#999b91]">VEGETAÇÃO NATIVA</div>
-                    <div class="my-3 font-['Montserrat'] text-4xl font-black text-[#ff7048]">72,7%</div>
-                    <p class="text-[11px] leading-relaxed text-[#b1b1a8]">
-                        da área queimada em 2024 era<br>vegetação nativa.
-                    </p>
-                </div>
-
-            </div>
-
-            <div class="mx-auto mt-10 max-w-[700px] text-left">
-                <div class="flex justify-between text-[10px] text-[#b5b5ac]">
-                    <span>Média histórica anual (1985–2024)</span>
-                    <span>18,5 mi ha</span>
-                </div>
-                <div class="my-3 h-[7px] bg-[#33352e]">
-                    <div class="h-full w-[61.6%] bg-[#ff7048]"></div>
-                </div>
-
-                <div class="flex justify-between text-[10px] text-[#b5b5ac]">
-                    <span>2024</span>
-                    <span>30 mi ha</span>
-                </div>
-                <div class="my-3 h-[7px] bg-[#33352e]">
-                    <div class="h-full w-full bg-[#ff7048]"></div>
-                </div>
-            </div>
-
-            <p class="mt-7 text-[10px] text-[#999b91]">
-                Fonte: MapBiomas Fogo · Relatório Anual do Fogo 2024. Valores arredondados.
-            </p>
-
-            <a href="https://mapbiomas.org/" target="_blank" rel="noopener noreferrer" class="btn btn-outline mt-6 rounded-none border-[#62645c] text-[11px] text-white hover:border-[#ff7048] hover:bg-[#ff7048] hover:text-black">
-                Explore os dados →
-            </a>
-        </section>
-
-        <!-- IMPACTOS -->
-        <section id="impactos" class="mx-auto max-w-[1440px] px-[5%] py-20">
-
-            <div class="text-[10px] font-extrabold uppercase tracking-[3px] text-[#ff7048]">
-                Impactos das queimadas
-            </div>
-
-            <h2 class="mt-4 font-['Montserrat'] text-4xl font-extrabold tracking-tight sm:text-5xl">
-                Além das chamas.
-            </h2>
-
-            <div class="mt-10 grid grid-cols-1 items-center gap-10 lg:grid-cols-[1fr_1.2fr]">
-
-                <div class="relative flex min-h-[290px] items-end overflow-hidden border border-[#30312c] p-6">
-                    <img src="assets/img/Paisagem queimada (1).png" alt="Área afetada pelas queimadas" class="absolute inset-0 h-full w-full object-cover">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
-                    <div class="relative z-10">
-                        <div class="mb-3 text-[10px] font-extrabold uppercase tracking-[3px] text-[#ff7048]">Marcas do fogo</div>
-                        <h3 class="font-['Montserrat'] text-2xl font-extrabold leading-tight">
-                            O fogo passa.<br>As consequências ficam.
-                        </h3>
-                    </div>
-                </div>
-
-                <div>
-                    <div class="grid grid-cols-[45px_1fr] gap-3 border-b border-[#30312c] py-6">
-                        <div class="text-[13px] font-extrabold text-[#ff7048]">01</div>
-                        <div>
-                            <h3 class="mb-2 font-['Montserrat'] text-lg font-bold">Meio ambiente</h3>
-                            <p class="max-w-[450px] text-xs leading-relaxed text-[#999b91]">
-                                A perda de habitats ameaça a biodiversidade e compromete a recuperação dos ecossistemas.
-                            </p>
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-[45px_1fr] gap-3 border-b border-[#30312c] py-6">
-                        <div class="text-[13px] font-extrabold text-[#ff7048]">02</div>
-                        <div>
-                            <h3 class="mb-2 font-['Montserrat'] text-lg font-bold">Saúde humana</h3>
-                            <p class="max-w-[450px] text-xs leading-relaxed text-[#999b91]">
-                                A fumaça e as partículas no ar agravam problemas respiratórios e afetam a qualidade de vida.
-                            </p>
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-[45px_1fr] gap-3 border-b border-[#30312c] py-6">
-                        <div class="text-[13px] font-extrabold text-[#ff7048]">03</div>
-                        <div>
-                            <h3 class="mb-2 font-['Montserrat'] text-lg font-bold">Sociedade e economia</h3>
-                            <p class="max-w-[450px] text-xs leading-relaxed text-[#999b91]">
-                                Incêndios ameaçam moradias, meios de subsistência e a segurança das comunidades.
-                            </p>
-                        </div>
-                    </div>
-
-                    <a href="#causas" class="btn btn-outline mt-6 rounded-none border-[#62645c] text-[11px] text-white hover:border-[#ff7048] hover:bg-[#ff7048] hover:text-black">
-                        Conheça as causas →
+                    <a href="prevencao.html" class="text-[#b7bcb2] hover:text-[#f1f0e8] transition-colors">
+                        Prevenção
                     </a>
-                </div>
-            </div>
-        </section>
 
-        <!-- CAUSAS -->
-        <section id="causas" class="mx-auto max-w-[1440px] px-[5%] py-20">
+                    <a href="sobre.html" class="text-[#b7bcb2] hover:text-[#f1f0e8] transition-colors">
+                        Sobre
+                    </a>
 
-            <div class="text-[10px] font-extrabold uppercase tracking-[3px] text-[#ff7048]">
-                Causas das queimadas
-            </div>
+                </nav>
 
-            <h2 class="mt-4 font-['Montserrat'] text-4xl font-extrabold tracking-tight sm:text-5xl">
-                Por que isso acontece?
-            </h2>
+                <!-- Botão -->
+                <a href="#prevencao"
+                    class="hidden md:flex items-center gap-3 border border-[#50564e] px-4 py-3 text-sm font-semibold hover:bg-[#1c211d] transition-colors">
+                    Como ajudar
+                    <span class="text-[#ff7349]">↗</span>
+                </a>
 
-            <p class="mt-4 max-w-2xl text-sm text-[#999b91]">
-                Entender como o fogo começa e o que favorece sua propagação é essencial para prevenir incêndios.
-            </p>
+                <!-- Menu mobile -->
+                <div class="dropdown dropdown-end md:hidden">
 
-            <div class="mt-10 grid grid-cols-1 gap-8 md:grid-cols-2">
-
-                <article class="border border-[#30312c] bg-[#171916] p-8">
-                    <div class="text-[10px] font-extrabold uppercase tracking-[3px] text-[#ff7048]">01 / Ignição</div>
-                    <h3 class="mb-6 mt-4 font-['Montserrat'] text-3xl font-extrabold leading-tight">
-                        O que inicia<br>o fogo.
-                    </h3>
-
-                    <div class="border-t border-[#30312c] py-5">
-                        <h4 class="mb-2 text-xs font-extrabold">Ações humanas</h4>
-                        <p class="text-[11px] leading-relaxed text-[#999b91]">
-                            Uso irregular do fogo, queima de resíduos e incêndios acidentais ou intencionais.
-                        </p>
-                    </div>
-
-                    <div class="border-t border-[#30312c] py-5">
-                        <h4 class="mb-2 text-xs font-extrabold">Causas naturais</h4>
-                        <p class="text-[11px] leading-relaxed text-[#999b91]">
-                            Raios também podem iniciar incêndios, sobretudo quando a vegetação está seca.
-                        </p>
-                    </div>
-                </article>
-
-                <article class="border border-[#30312c] bg-[#171916] p-8">
-                    <div class="text-[10px] font-extrabold uppercase tracking-[3px] text-[#ff7048]">02 / Propagação</div>
-                    <h3 class="mb-6 mt-4 font-['Montserrat'] text-3xl font-extrabold leading-tight">
-                        O que faz o fogo<br>avançar.
-                    </h3>
-
-                    <div class="border-t border-[#30312c] py-5">
-                        <h4 class="mb-2 text-xs font-extrabold">Calor e baixa umidade</h4>
-                        <p class="text-[11px] leading-relaxed text-[#999b91]">
-                            Períodos de seca deixam a vegetação mais inflamável e favorecem a propagação das chamas.
-                        </p>
-                    </div>
-
-                    <div class="border-t border-[#30312c] py-5">
-                        <h4 class="mb-2 text-xs font-extrabold">Ventos e material combustível</h4>
-                        <p class="text-[11px] leading-relaxed text-[#999b91]">
-                            Ventos espalham brasas; folhas, galhos e capim seco alimentam o avanço do fogo.
-                        </p>
-                    </div>
-                </article>
-            </div>
-        </section>
-
-        <!-- MONITORAMENTO -->
-        <section id="monitoramento" class="mx-auto max-w-[1440px] px-[5%] py-20">
-
-            <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-[0.7fr_1.5fr]">
-
-                <div>
-                    <div class="text-[10px] font-extrabold uppercase tracking-[3px] text-[#ff7048]">
-                        Monitoramento
-                    </div>
-
-                    <h2 class="mt-4 font-['Montserrat'] text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">
-                        O fogo pelo<br>
-                        <span class="text-[#ff7048]">Brasil.</span>
-                    </h2>
-
-                    <p class="mt-5 text-sm leading-relaxed text-[#999b91]">
-                        As queimadas não afetam todas as regiões da mesma forma. Explore o território brasileiro e entenda como o fogo se distribui pelo país.
-                    </p>
-                </div>
-
-                <div class="border border-[#30312c] bg-[#191d19] p-4">
-
-                    <div class="mb-4 grid grid-cols-1 gap-2 sm:grid-cols-3">
-                        <select v-model="estado" class="select select-bordered select-sm w-full rounded-none border-[#45473f] bg-[#22251f] text-white">
-                            <option value="Todos os estados">Todas as regiões</option>
-                            <option value="Norte">Região Norte</option>
-                            <option value="Nordeste">Região Nordeste</option>
-                            <option value="Centro-Oeste">Centro-Oeste</option>
-                            <option value="Sudeste">Região Sudeste</option>
-                            <option value="Sul">Região Sul</option>
-                        </select>
-
-                        <select v-model="bioma" class="select select-bordered select-sm w-full rounded-none border-[#45473f] bg-[#22251f] text-white">
-                            <option value="Todos os biomas">Todos os biomas</option>
-                            <option value="Amazônia">Amazônia</option>
-                            <option value="Cerrado">Cerrado</option>
-                            <option value="Caatinga">Caatinga</option>
-                            <option value="Mata Atlântica">Mata Atlântica</option>
-                            <option value="Pantanal">Pantanal</option>
-                            <option value="Pampa">Pampa</option>
-                        </select>
-
-                        <select v-model="periodo" class="select select-bordered select-sm w-full rounded-none border-[#45473f] bg-[#22251f] text-white">
-                            <option value="Todos os períodos">Todos os períodos</option>
-                            <option value="2024">2024</option>
-                            <option value="2025">2025</option>
-                            <option value="2026">2026</option>
-                        </select>
-                    </div>
-
-                    <div id="map" class="h-[350px] w-full border border-[#30312c] bg-[#191d19]"></div>
-
-                    <div class="flex flex-wrap gap-5 py-3 text-[10px] text-[#999b91]">
-                        <span><i class="mr-1 inline-block h-[7px] w-[7px] rounded-full bg-[#ff7048]"></i>Foco demonstrativo</span>
-                    </div>
-
-                    <div class="border-t border-[#30312c] pt-3 text-[9px] text-[#999b91]">
-                        Mapa: OpenStreetMap
-                    </div>
-
-                    <div class="mt-2 text-[10px] text-[#ff7048]">
-                        Filtros: {{ estado }} · {{ bioma }} · {{ periodo }}
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- PREVENÇÃO -->
-        <section id="prevencao" class="mx-auto max-w-[1440px] px-[5%] py-20">
-
-            <div class="text-[10px] font-extrabold uppercase tracking-[3px] text-[#ff7048]">
-                Prevenção
-            </div>
-
-            <h2 class="mt-4 font-['Montserrat'] text-4xl font-extrabold tracking-tight sm:text-5xl">
-                A mudança começa com <span class="text-[#ff7048]">você.</span>
-            </h2>
-
-            <p class="mt-4 text-sm text-[#999b91]">
-                Atitudes simples ajudam a evitar incêndios e a proteger a natureza e as pessoas.
-            </p>
-
-            <div class="mt-9">
-
-                <div class="grid grid-cols-[35px_1fr_25px] items-center gap-4 border-b border-[#30312c] py-6 md:grid-cols-[55px_1fr_1fr_30px]">
-                    <div class="text-xs font-extrabold text-[#ff7048]">01 /</div>
-                    <h3 class="text-sm font-bold">Não queime lixo ou vegetação</h3>
-                    <p class="col-start-2 text-[11px] leading-relaxed text-[#999b91] md:col-start-auto">
-                        Utilize formas adequadas de descarte e limpeza, sem recorrer ao fogo.
-                    </p>
-                    <div class="col-start-3 row-span-2 text-center text-xl text-[#ff7048] md:row-span-1">♧</div>
-                </div>
-
-                <div class="grid grid-cols-[35px_1fr_25px] items-center gap-4 border-b border-[#30312c] py-6 md:grid-cols-[55px_1fr_1fr_30px]">
-                    <div class="text-xs font-extrabold text-[#ff7048]">02 /</div>
-                    <h3 class="text-sm font-bold">Evite faíscas e brasas</h3>
-                    <p class="col-start-2 text-[11px] leading-relaxed text-[#999b91] md:col-start-auto">
-                        Não descarte cigarros acesos ou brasas, especialmente perto de vegetação seca.
-                    </p>
-                    <div class="col-start-3 row-span-2 text-center text-xl text-[#ff7048] md:row-span-1">♨</div>
-                </div>
-
-                <div class="grid grid-cols-[35px_1fr_25px] items-center gap-4 border-b border-[#30312c] py-6 md:grid-cols-[55px_1fr_1fr_30px]">
-                    <div class="text-xs font-extrabold text-[#ff7048]">03 /</div>
-                    <h3 class="text-sm font-bold">Comunique focos de incêndio</h3>
-                    <p class="col-start-2 text-[11px] leading-relaxed text-[#999b91] md:col-start-auto">
-                        Ao perceber um incêndio, mantenha distância e acione o Corpo de Bombeiros.
-                    </p>
-                    <div class="col-start-3 row-span-2 text-center text-xl text-[#ff7048] md:row-span-1">⚠</div>
-                </div>
-
-                <div class="grid grid-cols-[35px_1fr_25px] items-center gap-4 border-b border-[#30312c] py-6 md:grid-cols-[55px_1fr_1fr_30px]">
-                    <div class="text-xs font-extrabold text-[#ff7048]">04 /</div>
-                    <h3 class="text-sm font-bold">Proteja a vegetação nativa</h3>
-                    <p class="col-start-2 text-[11px] leading-relaxed text-[#999b91] md:col-start-auto">
-                        Preserve áreas verdes e apoie iniciativas de recuperação ambiental e conscientização.
-                    </p>
-                    <div class="col-start-3 row-span-2 text-center text-xl text-[#ff7048] md:row-span-1">♧</div>
-                </div>
-            </div>
-        </section>
-
-        <!-- CHAMADA FINAL -->
-        <section id="ajudar" class="bg-[#ff7048] px-[5%] py-16 text-[#151411]">
-
-            <div class="mx-auto grid max-w-[1350px] grid-cols-1 items-center gap-10 md:grid-cols-[1.3fr_1fr]">
-
-                <div>
-                    <div class="text-[10px] font-extrabold uppercase tracking-[3px] text-[#542b1e]">
-                        Faça parte da mudança
-                    </div>
-
-                    <h2 class="mt-4 font-['Montserrat'] text-4xl font-extrabold leading-none tracking-tight sm:text-6xl">
-                        O futuro não pode<br>virar cinzas.
-                    </h2>
-                </div>
-
-                <div class="border-t border-black/25 pt-6 md:border-l md:border-t-0 md:pl-10 md:pt-0">
-                    <p class="mb-5 text-xs leading-relaxed">
-                        Leve essa informação adiante. Compartilhe esta página e ajude mais pessoas a prevenir as queimadas.
-                    </p>
-
-                    <button @click="compartilhar" class="btn rounded-none border-none bg-[#171714] text-[11px] text-white hover:bg-black">
-                        Compartilhar esta causa →
+                    <button tabindex="0" class="btn btn-ghost text-[#f1f0e8]">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                            <path d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
                     </button>
+
+                    <ul tabindex="0"
+                        class="dropdown-content menu bg-[#1c211d] border border-[#343933] rounded-none w-52 p-3 shadow-xl">
+                        <li><a href="index.html">Início</a></li>
+                        <li><a href="impactos.html">Impactos</a></li>
+                        <li><a href="prevencao.html">Prevenção</a></li>
+                        <li><a href="sobre.html">Sobre</a></li>
+                    </ul>
+
                 </div>
-            </div>
-        </section>
-    </main>
 
-    <!-- RODAPÉ -->
-    <footer id="sobre" class="bg-[#11120f] px-[5%] pb-5 pt-14">
-
-        <div class="mx-auto grid max-w-[1350px] grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
-
-            <div>
-                <h3 class="mb-3 text-lg font-black tracking-[3px] text-[#ff7048]">◈ RESPIRO.</h3>
-                <p class="text-[10px] leading-loose text-[#999b91]">
-                    Informação e consciência para proteger a natureza e construir um futuro longe das queimadas.
-                </p>
             </div>
 
-            <div>
-                <h4 class="mb-4 text-[9px] font-extrabold tracking-[2px] text-[#ff7048]">EXPLORE A PÁGINA</h4>
-                <a href="#inicio" class="block text-[10px] leading-loose text-[#999b91] hover:text-[#ff7048]">Início</a>
-                <a href="#indicadores" class="block text-[10px] leading-loose text-[#999b91] hover:text-[#ff7048]">Indicadores</a>
-                <a href="#impactos" class="block text-[10px] leading-loose text-[#999b91] hover:text-[#ff7048]">Impactos</a>
-                <a href="#prevencao" class="block text-[10px] leading-loose text-[#999b91] hover:text-[#ff7048]">Prevenção</a>
+        </header>
+
+
+        <main>
+
+            <!-- ======================================= -->
+            <!-- 01 — HERO -->
+            <!-- ======================================= -->
+
+            <section id="inicio" class="relative min-h-[850px] overflow-hidden bg-[#131614]">
+
+                <!-- Imagem e degradês -->
+                <div class="absolute inset-y-0 right-0 w-full md:w-[68%]">
+
+                    <img src="assets/img/Imagem-e-sobreposicoes.png" alt="Paisagem atingida por uma queimada"
+                        class="absolute inset-0 w-full h-full object-cover object-center">
+
+                    <!-- Degradê horizontal: mistura a imagem com o fundo -->
+                    <div
+                        class="absolute inset-0 bg-gradient-to-r from-[#131614] via-[#131614]/80 via-30% to-transparent">
+                    </div>
+
+                    <!-- Degradê inferior -->
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#131614] via-[#131614]/20 to-transparent"></div>
+
+                    <!-- Degradê superior -->
+                    <div class="absolute inset-0 bg-gradient-to-b from-[#131614]/50 to-transparent"></div>
+
+                    <!-- Etiqueta da foto -->
+                    <div class="absolute top-[132px] right-[8%] hidden md:flex items-center gap-2">
+                        <span class="w-[7px] h-[7px] bg-[#ff7349] rounded-full"></span>
+                        <span class="text-[10px] font-bold tracking-[1px] text-[#f1f0e8]">
+                            O IMPACTO DO FOGO
+                        </span>
+                    </div>
+
+                    <!-- Crédito da foto -->
+                    <div class="absolute bottom-[120px] right-[6%] text-right hidden md:block">
+                        <p class="text-[12px] font-bold text-[#f0efe9]">
+                            Incêndio florestal · EUA, 2025
+                        </p>
+                        <p class="text-[10px] text-[#d3d4c9] mt-1">
+                            U.S. Forest Service / Wikimedia Commons
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <!-- Conteúdo principal -->
+                <div class="relative z-10 max-w-[1440px] mx-auto px-6 md:px-[4.72%] pt-[185px] md:pt-[189px]">
+
+                    <div class="max-w-[480px]">
+
+                        <h1
+                            class="text-[68px] sm:text-[88px] md:text-[112px] leading-[0.93] font-extrabold tracking-[-0.06em]">
+                            <span class="block text-[#f1f0e8]">O fogo</span>
+                            <span class="block text-[#f1f0e8]">deixa</span>
+                            <span class="block text-[#ff7349]">marcas.</span>
+                        </h1>
+
+                        <p class="mt-10 max-w-[380px] text-[16px] leading-6 text-[#b7bcb2]">
+                            As queimadas ameaçam a natureza, afetam nossa
+                            saúde e transformam paisagens. Conhecer seus
+                            impactos é o primeiro passo para proteger o que
+                            ainda temos.
+                        </p>
+
+                        <div class="flex flex-wrap items-center gap-6 mt-10">
+
+                            <a href="#indicadores"
+                                class="flex items-center gap-5 bg-[#ff7349] text-[#131614] px-5 py-4 text-[14px] font-semibold hover:bg-[#ff8968] transition-colors">
+                                Entenda o problema
+                                <span class="text-lg">→</span>
+                            </a>
+
+                            <a href="#prevencao"
+                                class="flex items-center gap-2 text-[14px] font-semibold text-[#f1f0e8] hover:text-[#ff7349] transition-colors">
+                                Como prevenir
+                                <span>↗</span>
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Navegação inferior -->
+                <div class="absolute bottom-0 left-0 w-full px-6 md:px-[5%]">
+
+                    <div class="h-[80px] border-t border-[#343933] flex items-center justify-between">
+
+                        <a href="#impactos" class="flex items-center gap-3">
+                            <span class="text-[12px] font-semibold tracking-[1px] text-[#ff7349]">01 /</span>
+                            <span class="text-[14px] font-semibold text-[#f1f0e8]">Meio ambiente</span>
+                        </a>
+
+                        <a href="#impactos" class="hidden sm:flex items-center gap-3">
+                            <span class="text-[12px] font-semibold tracking-[1px] text-[#ff7349]">02 /</span>
+                            <span class="text-[14px] font-semibold text-[#f1f0e8]">Saúde e sociedade</span>
+                        </a>
+
+                        <a href="#prevencao" class="hidden sm:flex items-center gap-3">
+                            <span class="text-[12px] font-semibold tracking-[1px] text-[#ff7349]">03 /</span>
+                            <span class="text-[14px] font-semibold text-[#f1f0e8]">Prevenção</span>
+                        </a>
+
+                        <a href="#indicadores" class="text-[#ff7349] text-xl">
+                            ↓
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- ======================================= -->
+            <!-- 02 — A DIMENSÃO DO PROBLEMA -->
+            <!-- ======================================= -->
+
+            <section id="indicadores" class="bg-[#131614] py-16 md:py-16">
+
+                <div class="max-w-[1440px] mx-auto px-6 md:px-[5%]">
+
+                    <!-- Introdução -->
+                    <div class="text-center">
+
+                        <p class="text-[12px] font-semibold tracking-[1.2px] text-[#ff7349]">
+                            A DIMENSÃO DO PROBLEMA
+                        </p>
+
+                        <h2 class="mt-3 text-[38px] md:text-[56px] leading-tight font-bold tracking-[-1.68px]">
+                            O problema em números.
+                        </h2>
+
+                        <p class="mt-5 max-w-[560px] mx-auto text-[16px] md:text-[18px] leading-7 text-[#b7bcb2]">
+                            Por trás de cada área queimada, há ecossistemas e vidas
+                            afetadas. Os dados ajudam a entender a escala do problema.
+                        </p>
+
+                    </div>
+
+
+                    <div class="border-t border-[#343933] mt-10"></div>
+
+
+                    <!-- Indicadores -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-0 mt-7">
+
+                        <!-- Indicador 1 -->
+                        <div class="text-center py-5 md:py-0 md:px-6">
+
+                            <p class="text-[12px] font-semibold tracking-[1.2px] text-[#a5a9a0]">
+                                ÁREA QUEIMADA
+                            </p>
+
+                            <h3
+                                class="mt-2 text-[60px] md:text-[72px] font-extrabold tracking-[-2.88px] text-[#ff7349]">
+                                30 milhões
+                            </h3>
+
+                            <p class="max-w-[254px] mx-auto text-[16px] leading-6 text-[#b7bcb2]">
+                                de hectares atingidos pelo fogo no Brasil em 2024.
+                            </p>
+
+                        </div>
+
+
+                        <!-- Indicador 2 -->
+                        <div class="text-center py-5 md:py-0 md:px-6 md:border-x border-[#343933]">
+
+                            <p class="text-[12px] font-semibold tracking-[1.2px] text-[#a5a9a0]">
+                                AUMENTO DA ÁREA QUEIMADA
+                            </p>
+
+                            <h3 class="mt-2 text-[72px] font-extrabold tracking-[-2.88px] text-[#f1f0e8]">
+                                +62<span class="text-[#ff7349]">%</span>
+                            </h3>
+
+                            <p class="max-w-[254px] mx-auto text-[16px] leading-6 text-[#b7bcb2]">
+                                acima da média anual registrada nas últimas quatro décadas.
+                            </p>
+
+                        </div>
+
+
+                        <!-- Indicador 3 -->
+                        <div class="text-center py-5 md:py-0 md:px-6">
+
+                            <p class="text-[12px] font-semibold tracking-[1.2px] text-[#a5a9a0]">
+                                VEGETAÇÃO NATIVA
+                            </p>
+
+                            <h3 class="mt-2 text-[72px] font-extrabold tracking-[-2.88px] text-[#f1f0e8]">
+                                72,7<span class="text-[#ff7349]">%</span>
+                            </h3>
+
+                            <p class="max-w-[254px] mx-auto text-[16px] leading-6 text-[#b7bcb2]">
+                                da área queimada em 2024 era vegetação nativa.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Comparação -->
+                    <div class="max-w-[856px] mx-auto mt-12 space-y-5">
+
+                        <div>
+
+                            <div class="flex items-center justify-between text-[14px] mb-2">
+                                <span class="text-[#b7bcb2]">Média histórica anual (1985–2024)</span>
+                                <span class="text-[#f1f0e8] font-semibold">18,5 mi ha</span>
+                            </div>
+
+                            <div class="w-full h-2 bg-[#343933]">
+                                <div class="h-2 w-[61.4%] bg-[#a5a9a0]"></div>
+                            </div>
+
+                        </div>
+
+
+                        <div>
+
+                            <div class="flex items-center justify-between text-[14px] mb-2">
+                                <span class="text-[#f1f0e8]">2024</span>
+                                <span class="text-[#ff7349] font-semibold">30 mi ha</span>
+                            </div>
+
+                            <div class="w-full h-2 bg-[#343933]">
+                                <div class="h-2 w-full bg-[#ff7349]"></div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Fonte -->
+                    <div class="border-t border-[#343933] mt-12 pt-5 text-center">
+
+                        <p class="text-[12px] text-[#a5a9a0]">
+                            Fonte: MapBiomas Fogo · Relatório Anual do Fogo 2024 (jun. 2025). Valores arredondados.
+                        </p>
+
+                        <a href="https://brasil.mapbiomas.org/iniciativas-e-produtos/fogo/monitor-do-fogo/"
+                            target="_blank"
+                            class="inline-flex items-center gap-3 mt-3 text-[14px] font-semibold text-[#f1f0e8] hover:text-[#ff7349] transition-colors">
+                            Explore os dados
+                            <span>↗</span>
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- ======================================= -->
+            <!-- 03 — ALÉM DAS CHAMAS -->
+            <!-- ======================================= -->
+
+            <section id="impactos" class="bg-[#131614] border-t border-[#343933] py-16 md:py-[70px]">
+
+                <div class="max-w-[1440px] mx-auto px-6 md:px-[5%]">
+
+                    <!-- Título -->
+                    <div class="mb-10">
+
+                        <p class="text-[12px] font-semibold tracking-[1.2px] text-[#ff7349]">
+                            IMPACTOS DAS QUEIMADAS
+                        </p>
+
+                        <h2 class="mt-3 text-[42px] md:text-[56px] font-bold tracking-[-1.68px]">
+                            Além das chamas.
+                        </h2>
+
+                    </div>
+
+
+                    <div class="grid grid-cols-1 lg:grid-cols-[526px_1fr] gap-10">
+
+                        <!-- Ilustração -->
+                        <div
+                            class="relative min-h-[420px] md:h-[480px] border border-[#343933] bg-[#1c211d] overflow-hidden">
+
+                            <img src="assets/img/Paisagem queimada (1).png" alt="Paisagem afetada por queimadas"
+                                class="absolute inset-0 w-full h-full object-cover">
+
+                            <!-- Moldura -->
+                            <div class="absolute top-6 left-6 right-6 h-4 border-t border-[#a5a9a0]">
+                                <div class="absolute left-0 top-0 h-4 border-l border-[#a5a9a0]"></div>
+                                <div class="absolute right-0 top-0 h-4 border-r border-[#a5a9a0]"></div>
+                            </div>
+
+                            <!-- Texto da imagem -->
+                            <div class="absolute bottom-7 left-6">
+
+                                <p class="text-[12px] font-semibold tracking-[1.2px] text-[#ff7349]">
+                                    MARCAS DO FOGO
+                                </p>
+
+                                <h3 class="mt-3 text-[24px] font-semibold leading-8">
+                                    O fogo passa.<br>
+                                    As consequências ficam.
+                                </h3>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Lista de impactos -->
+                        <div class="flex flex-col">
+
+                            <!-- Meio ambiente -->
+                            <div class="border-t border-[#343933] py-6">
+
+                                <div class="flex gap-6">
+
+                                    <span class="text-[14px] font-semibold text-[#ff7349]">
+                                        01
+                                    </span>
+
+                                    <div>
+
+                                        <h3 class="text-[24px] font-semibold">
+                                            Meio ambiente
+                                        </h3>
+
+                                        <p class="mt-2 max-w-[402px] text-[16px] leading-6 text-[#b7bcb2]">
+                                            A perda de habitats ameaça a biodiversidade e compromete a recuperação dos
+                                            ecossistemas.
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- Saúde -->
+                            <div class="border-t border-[#343933] py-6">
+
+                                <div class="flex gap-6">
+
+                                    <span class="text-[14px] font-semibold text-[#ff7349]">
+                                        02
+                                    </span>
+
+                                    <div>
+
+                                        <h3 class="text-[24px] font-semibold">
+                                            Saúde humana
+                                        </h3>
+
+                                        <p class="mt-2 max-w-[402px] text-[16px] leading-6 text-[#b7bcb2]">
+                                            A fumaça e as partículas no ar agravam problemas respiratórios e afetam a
+                                            qualidade de vida.
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- Sociedade -->
+                            <div class="border-t border-[#343933] py-6">
+
+                                <div class="flex gap-6">
+
+                                    <span class="text-[14px] font-semibold text-[#ff7349]">
+                                        03
+                                    </span>
+
+                                    <div>
+
+                                        <h3 class="text-[24px] font-semibold">
+                                            Sociedade e economia
+                                        </h3>
+
+                                        <p class="mt-2 max-w-[402px] text-[16px] leading-6 text-[#b7bcb2]">
+                                            Incêndios ameaçam moradias, meios de subsistência e a segurança das
+                                            comunidades.
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- Botão -->
+                            <div class="border-t border-[#343933] pt-6">
+
+                                <a href="impactos.html"
+                                    class="inline-flex items-center gap-3 border border-[#50564e] px-4 py-3 text-[14px] font-semibold hover:bg-[#1c211d] transition-colors">
+                                    Conheça os impactos
+                                    <span class="text-[#ff7349]">→</span>
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="border-t border-[#343933] mt-12"></div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- ======================================= -->
+            <!-- 04 — CAUSAS DAS QUEIMADAS -->
+            <!-- ======================================= -->
+
+            <section id="causas" class="bg-[#131614] py-16 md:py-[70px]">
+
+                <div class="max-w-[1440px] mx-auto px-6 md:px-[5%]">
+
+                    <!-- Introdução -->
+                    <div class="mb-10">
+
+                        <p class="text-[12px] font-semibold tracking-[1.2px] text-[#ff7349]">
+                            CAUSAS DAS QUEIMADAS
+                        </p>
+
+                        <h2 class="mt-3 text-[42px] md:text-[56px] font-bold tracking-[-1.68px]">
+                            Por que isso acontece?
+                        </h2>
+
+                        <p class="mt-4 max-w-[680px] text-[16px] md:text-[18px] leading-7 text-[#b7bcb2]">
+                            Entender como o fogo começa e o que favorece sua propagação é essencial para prevenir
+                            incêndios.
+                        </p>
+
+                    </div>
+
+
+                    <!-- Painel -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 bg-[#1c211d] border border-[#343933]">
+
+                        <!-- Ignição -->
+                        <div class="relative min-h-[408px] p-8 border-b lg:border-b-0 lg:border-r border-[#343933]">
+
+                            <div class="flex justify-between items-start gap-4">
+
+                                <div>
+
+                                    <p class="text-[12px] font-semibold tracking-[1.2px] text-[#ff7349]">
+                                        01 / IGNIÇÃO
+                                    </p>
+
+                                    <h3
+                                        class="mt-4 text-[36px] md:text-[40px] leading-[1.2] font-bold tracking-[-0.8px]">
+                                        O que inicia<br>
+                                        o fogo.
+                                    </h3>
+
+                                </div>
+
+                                <img src="assets/img/Ilustracao-foco-incendio.png" alt="Ilustração de foco de incêndio"
+                                    class="w-28 md:w-40 object-contain">
+
+                            </div>
+
+
+                            <div class="mt-12 space-y-6">
+
+                                <div class="border-t border-[#343933] pt-4">
+
+                                    <h4 class="text-[18px] font-semibold">
+                                        Ações humanas
+                                    </h4>
+
+                                    <p class="mt-2 text-[15px] leading-6 text-[#b7bcb2]">
+                                        Uso irregular do fogo, queima de resíduos e incêndios acidentais ou
+                                        intencionais.
+                                    </p>
+
+                                </div>
+
+
+                                <div class="border-t border-[#343933] pt-4">
+
+                                    <h4 class="text-[18px] font-semibold">
+                                        Causas naturais
+                                    </h4>
+
+                                    <p class="mt-2 text-[15px] leading-6 text-[#b7bcb2]">
+                                        Raios também podem iniciar incêndios, sobretudo quando a vegetação está seca.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Propagação -->
+                        <div class="relative min-h-[408px] p-8">
+
+                            <div class="flex justify-between items-start gap-4">
+
+                                <div>
+
+                                    <p class="text-[12px] font-semibold tracking-[1.2px] text-[#ff7349]">
+                                        02 / PROPAGAÇÃO
+                                    </p>
+
+                                    <h3
+                                        class="mt-4 text-[36px] md:text-[40px] leading-[1.2] font-bold tracking-[-0.8px]">
+                                        O que faz o fogo<br>
+                                        avançar.
+                                    </h3>
+
+                                </div>
+
+                                <img src="assets/img/Ilustracao-vegetacao-seca.png" alt="Ilustração de vegetação seca"
+                                    class="w-28 md:w-40 object-contain">
+
+                            </div>
+
+
+                            <div class="mt-12 space-y-6">
+
+                                <div class="border-t border-[#343933] pt-4">
+
+                                    <h4 class="text-[18px] font-semibold">
+                                        Calor e baixa umidade
+                                    </h4>
+
+                                    <p class="mt-2 text-[15px] leading-6 text-[#b7bcb2]">
+                                        Períodos de seca deixam a vegetação mais inflamável e favorecem a propagação das
+                                        chamas.
+                                    </p>
+
+                                </div>
+
+
+                                <div class="border-t border-[#343933] pt-4">
+
+                                    <h4 class="text-[18px] font-semibold">
+                                        Ventos e material combustível
+                                    </h4>
+
+                                    <p class="mt-2 text-[15px] leading-6 text-[#b7bcb2]">
+                                        Ventos espalham brasas; folhas, galhos e capim seco alimentam o avanço do fogo.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- ======================================= -->
+            <!-- 05 — MONITORAMENTO -->
+            <!-- ======================================= -->
+
+            <section id="monitoramento" class="bg-[#131614] border-t border-[#343933] py-16 md:py-[70px]">
+
+                <div class="max-w-[1440px] mx-auto px-6 md:px-[5%]">
+
+                    <!-- Introdução -->
+                    <div class="mb-10">
+
+                        <p class="text-[12px] font-semibold tracking-[1.2px] text-[#ff7349]">
+                            MONITORAMENTO
+                        </p>
+
+                        <h2 class="mt-3 text-[48px] md:text-[64px] leading-tight font-bold tracking-[-2px]">
+                            O fogo pelo<br>
+                            <span class="text-[#ff7349]">Brasil.</span>
+                        </h2>
+
+                        <p class="mt-4 max-w-[600px] text-[16px] md:text-[18px] leading-7 text-[#b7bcb2]">
+                            As queimadas não afetam todas as regiões da mesma forma.
+                            Explore o território brasileiro e entenda como o fogo se
+                            distribui pelo país.
+                        </p>
+
+                    </div>
+
+
+                    <!-- Painel do mapa -->
+                    <div class="grid grid-cols-1 lg:grid-cols-[856px_1fr] gap-8">
+
+                        <!-- Mapa -->
+                        <div class="border border-[#343933] bg-[#1c211d] overflow-hidden">
+
+                            <!-- Filtros -->
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 p-4">
+
+                                <select v-model="estadoSelecionado" @change="atualizarMapa"
+                                    class="select select-bordered rounded-none bg-[#131614] border-[#343933] text-[#f1f0e8] w-full">
+                                    <option value="Todos">Todos os estados</option>
+                                    <option value="RN">Rio Grande do Norte</option>
+                                    <option value="PI">Piauí</option>
+                                    <option value="BA">Bahia</option>
+                                    <option value="MT">Mato Grosso</option>
+                                    <option value="PA">Pará</option>
+                                    <option value="AM">Amazonas</option>
+                                    <option value="GO">Goiás</option>
+                                    <option value="MS">Mato Grosso do Sul</option>
+                                </select>
+
+
+                                <select v-model="biomaSelecionado" @change="atualizarMapa"
+                                    class="select select-bordered rounded-none bg-[#131614] border-[#343933] text-[#f1f0e8] w-full">
+                                    <option value="Todos">Todos os biomas</option>
+                                    <option value="Amazônia">Amazônia</option>
+                                    <option value="Cerrado">Cerrado</option>
+                                    <option value="Caatinga">Caatinga</option>
+                                    <option value="Mata Atlântica">Mata Atlântica</option>
+                                    <option value="Pantanal">Pantanal</option>
+                                    <option value="Pampa">Pampa</option>
+                                </select>
+
+
+                                <select v-model="periodoSelecionado" @change="atualizarMapa"
+                                    class="select select-bordered rounded-none bg-[#131614] border-[#343933] text-[#f1f0e8] w-full">
+                                    <option value="2024">2024</option>
+                                    <option value="2023">2023</option>
+                                    <option value="2022">2022</option>
+                                    <option value="Todos">Todos os períodos</option>
+                                </select>
+
+                            </div>
+
+
+                            <div class="border-t border-[#343933]"></div>
+
+
+                            <!-- Área do mapa -->
+                            <div class="relative">
+
+                                <div id="mapa" class="w-full h-[480px] md:h-[560px] z-0"></div>
+
+                                <!-- Legenda -->
+                                <div
+                                    class="absolute bottom-5 left-5 z-[500] bg-[#131614]/95 border border-[#343933] p-4 space-y-3">
+
+                                    <div class="flex items-center gap-3">
+                                        <span class="w-3 h-3 rounded-full bg-[#ff7349]"></span>
+                                        <span class="text-[13px] text-[#b7bcb2]">Foco de calor</span>
+                                    </div>
+
+                                    <div class="flex items-center gap-3">
+                                        <span class="w-3 h-3 border border-[#a5a9a0]"></span>
+                                        <span class="text-[13px] text-[#b7bcb2]">Limite estadual</span>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- Nota -->
+                            <div class="border-t border-[#343933] p-4 flex flex-col sm:flex-row justify-between gap-3">
+
+                                <p class="text-[12px] text-[#a5a9a0]">
+                                    <span class="text-[#ff7349]">●</span>
+                                    Dados demonstrativos · sem atualização em tempo real
+                                </p>
+
+                                <p class="text-[12px] text-[#a5a9a0]">
+                                    Base cartográfica simplificada
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Informações laterais -->
+                        <div class="flex flex-col justify-center">
+
+                            <p class="text-[12px] font-semibold tracking-[1.2px] text-[#ff7349]">
+                                EXPLORE O MAPA
+                            </p>
+
+                            <h3 class="mt-4 text-[28px] font-semibold leading-tight">
+                                Entenda onde o fogo acontece.
+                            </h3>
+
+                            <p class="mt-4 text-[15px] leading-7 text-[#b7bcb2]">
+                                Utilize os filtros para explorar diferentes estados,
+                                biomas e períodos. Os pontos apresentados são
+                                ilustrativos e não representam ocorrências em tempo real.
+                            </p>
+
+                            <div class="border-t border-[#343933] mt-8 pt-6">
+
+                                <p class="text-[12px] text-[#a5a9a0] tracking-[1px]">
+                                    ESTADO SELECIONADO
+                                </p>
+
+                                <p class="mt-2 text-[20px] font-semibold">
+                                    {{ estadoSelecionado === 'Todos' ? 'Brasil' : nomeEstado }}
+                                </p>
+
+                            </div>
+
+
+                            <div class="border-t border-[#343933] mt-6 pt-6">
+
+                                <p class="text-[12px] text-[#a5a9a0] tracking-[1px]">
+                                    BIOMA SELECIONADO
+                                </p>
+
+                                <p class="mt-2 text-[20px] font-semibold">
+                                    {{ biomaSelecionado }}
+                                </p>
+
+                            </div>
+
+
+                            <div class="border-t border-[#343933] mt-6 pt-6">
+
+                                <p class="text-[12px] text-[#a5a9a0] tracking-[1px]">
+                                    PERÍODO
+                                </p>
+
+                                <p class="mt-2 text-[20px] font-semibold">
+                                    {{ periodoSelecionado }}
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- ======================================= -->
+            <!-- 06 — PREVENÇÃO -->
+            <!-- ======================================= -->
+
+            <section id="prevencao" class="bg-[#131614] border-t border-[#343933] py-16 md:py-[81px]">
+
+                <div class="max-w-[1440px] mx-auto px-6 md:px-[5%]">
+
+                    <!-- Introdução -->
+                    <div class="mb-10">
+
+                        <p class="text-[12px] font-semibold tracking-[1.2px] text-[#ff7349]">
+                            PREVENÇÃO
+                        </p>
+
+                        <h2 class="mt-4 text-[42px] md:text-[56px] leading-tight font-bold tracking-[-1.68px]">
+                            A mudança começa com <span class="text-[#ff7349]">você.</span>
+                        </h2>
+
+                        <p class="mt-4 max-w-[686px] text-[16px] md:text-[18px] leading-7 text-[#b7bcb2]">
+                            Atitudes simples ajudam a evitar incêndios e a proteger a natureza e as pessoas.
+                        </p>
+
+                    </div>
+
+
+                    <!-- Orientações -->
+                    <div class="border-b border-[#343933]">
+
+                        <!-- Orientação 1 -->
+                        <div
+                            class="grid grid-cols-1 md:grid-cols-[88px_460px_1fr_48px] items-center min-h-[104px] border-t border-[#343933] py-6 gap-4">
+
+                            <span class="text-[14px] font-semibold text-[#ff7349]">01 /</span>
+
+                            <h3 class="text-[20px] md:text-[24px] font-semibold">
+                                Não queime lixo ou vegetação
+                            </h3>
+
+                            <p class="max-w-[375px] text-[15px] leading-6 text-[#b7bcb2]">
+                                Utilize formas adequadas de descarte e limpeza, sem recorrer ao fogo.
+                            </p>
+
+                            <div class="hidden md:flex items-center justify-center text-[#ff7349] text-2xl">
+                                <span>♨</span>
+                            </div>
+
+                        </div>
+
+
+                        <!-- Orientação 2 -->
+                        <div
+                            class="grid grid-cols-1 md:grid-cols-[88px_460px_1fr_48px] items-center min-h-[104px] border-t border-[#343933] py-6 gap-4">
+
+                            <span class="text-[14px] font-semibold text-[#ff7349]">02 /</span>
+
+                            <h3 class="text-[20px] md:text-[24px] font-semibold">
+                                Evite faíscas e brasas
+                            </h3>
+
+                            <p class="max-w-[425px] text-[15px] leading-6 text-[#b7bcb2]">
+                                Não descarte cigarros acesos ou brasas, especialmente perto de vegetação seca.
+                            </p>
+
+                            <div class="hidden md:flex items-center justify-center text-[#ff7349] text-2xl">
+                                <span>⚠</span>
+                            </div>
+
+                        </div>
+
+
+                        <!-- Orientação 3 -->
+                        <div
+                            class="grid grid-cols-1 md:grid-cols-[88px_460px_1fr_48px] items-center min-h-[104px] border-t border-[#343933] py-6 gap-4">
+
+                            <span class="text-[14px] font-semibold text-[#ff7349]">03 /</span>
+
+                            <h3 class="text-[20px] md:text-[24px] font-semibold">
+                                Comunique focos de incêndio
+                            </h3>
+
+                            <p class="max-w-[425px] text-[15px] leading-6 text-[#b7bcb2]">
+                                Ao perceber um incêndio, mantenha distância e acione o Corpo de Bombeiros.
+                            </p>
+
+                            <div class="hidden md:flex items-center justify-center text-[#ff7349] text-2xl">
+                                <span>☎</span>
+                            </div>
+
+                        </div>
+
+
+                        <!-- Orientação 4 -->
+                        <div
+                            class="grid grid-cols-1 md:grid-cols-[88px_460px_1fr_48px] items-center min-h-[104px] border-t border-[#343933] py-6 gap-4">
+
+                            <span class="text-[14px] font-semibold text-[#ff7349]">04 /</span>
+
+                            <h3 class="text-[20px] md:text-[24px] font-semibold">
+                                Proteja a vegetação nativa
+                            </h3>
+
+                            <p class="max-w-[432px] text-[15px] leading-6 text-[#b7bcb2]">
+                                Preserve áreas verdes e apoie iniciativas de recuperação ambiental e conscientização.
+                            </p>
+
+                            <div class="hidden md:flex items-center justify-center text-[#ff7349] text-2xl">
+                                <span>♧</span>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- ======================================= -->
+            <!-- 07 — CHAMADA FINAL -->
+            <!-- ======================================= -->
+
+            <section class="bg-[#ff7349] text-[#131614] py-16 md:py-[95px]">
+
+                <div class="max-w-[1440px] mx-auto px-6 md:px-[5%]">
+
+                    <div class="grid grid-cols-1 lg:grid-cols-[1fr_1px_385px] gap-10 items-center">
+
+                        <!-- Mensagem -->
+                        <div>
+
+                            <p class="text-[12px] font-semibold tracking-[1.2px]">
+                                FAÇA PARTE DA MUDANÇA
+                            </p>
+
+                            <h2 class="mt-5 text-[52px] md:text-[72px] leading-[1.1] font-extrabold tracking-[-2.88px]">
+                                O futuro não pode<br>
+                                virar cinzas.
+                            </h2>
+
+                        </div>
+
+
+                        <!-- Divisória -->
+                        <div class="hidden lg:block w-px h-40 bg-[#131614]/30"></div>
+
+
+                        <!-- Compartilhamento -->
+                        <div>
+
+                            <p class="text-[18px] leading-7 max-w-[324px]">
+                                Leve essa informação adiante. Compartilhe esta página e ajude mais pessoas a prevenir as
+                                queimadas.
+                            </p>
+
+                            <div class="flex flex-wrap gap-3 mt-6">
+
+                                <button @click="compartilharPagina"
+                                    class="flex items-center justify-between gap-5 bg-[#131614] text-[#f1f0e8] px-4 h-12 text-[14px] font-semibold hover:bg-[#252b26] transition-colors">
+                                    Compartilhar esta causa
+                                    <span class="text-lg">↗</span>
+                                </button>
+
+                                <a href="aplicativo.html"
+                                    class="flex items-center justify-center bg-[#ffe6dd] text-[#131614] px-4 h-12 text-[14px] font-semibold hover:bg-white transition-colors">
+                                    Ver aplicativo
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+
+
+        <!-- ======================================= -->
+        <!-- 08 — RODAPÉ -->
+        <!-- ======================================= -->
+
+        <footer class="bg-[#131614]">
+
+            <div class="max-w-[1440px] mx-auto px-6 md:px-[5%] pt-[60px] pb-7">
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+
+                    <!-- Identidade -->
+                    <div>
+
+                        <a href="index.html" class="inline-flex items-center gap-3">
+                            <img src="assets/img/Marca.png" alt="Projeto Respiro" class="w-[120px] object-contain">
+                        </a>
+
+                        <p class="mt-6 max-w-[315px] text-[16px] leading-6 text-[#b7bcb2]">
+                            Informação e consciência para proteger a natureza e construir um futuro longe das queimadas.
+                        </p>
+
+                    </div>
+
+
+                    <!-- Navegação -->
+                    <div>
+
+                        <p class="text-[12px] font-semibold tracking-[1.2px] text-[#a5a9a0]">
+                            EXPLORE A PÁGINA
+                        </p>
+
+                        <div class="grid grid-cols-2 gap-6 mt-6">
+
+                            <div class="flex flex-col gap-3 text-[16px]">
+
+                                <a href="#inicio" class="hover:text-[#ff7349] transition-colors">Início</a>
+
+                                <a href="#indicadores" class="hover:text-[#ff7349] transition-colors">Indicadores</a>
+
+                                <a href="#impactos" class="hover:text-[#ff7349] transition-colors">Impactos</a>
+
+                            </div>
+
+
+                            <div class="flex flex-col gap-3 text-[16px]">
+
+                                <a href="#causas" class="hover:text-[#ff7349] transition-colors">Causas</a>
+
+                                <a href="#monitoramento"
+                                    class="hover:text-[#ff7349] transition-colors">Monitoramento</a>
+
+                                <a href="#prevencao" class="hover:text-[#ff7349] transition-colors">Prevenção</a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Referências -->
+                    <div>
+
+                        <p class="text-[12px] font-semibold tracking-[1.2px] text-[#a5a9a0]">
+                            PARA SABER MAIS
+                        </p>
+
+                        <div class="flex flex-col gap-3 mt-6">
+
+                            <a href="https://brasil.mapbiomas.org/iniciativas-e-produtos/fogo/monitor-do-fogo/"
+                                target="_blank"
+                                class="flex items-center gap-3 text-[16px] hover:text-[#ff7349] transition-colors">
+                                MapBiomas Fogo
+                                <span class="text-[#ff7349]">↗</span>
+                            </a>
+
+                            <a href="https://data.inpe.br/queimadas/portal/" target="_blank"
+                                class="flex items-center gap-3 text-[16px] hover:text-[#ff7349] transition-colors">
+                                Programa Queimadas — INPE
+                                <span class="text-[#ff7349]">↗</span>
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Encerramento -->
+                <div
+                    class="border-t border-[#343933] mt-12 pt-7 flex flex-col sm:flex-row justify-between items-center gap-5">
+
+                    <p class="text-[14px] text-[#a5a9a0]">
+                        © 2026 Projeto Respiro.
+                    </p>
+
+                    <a href="#inicio"
+                        class="flex items-center gap-6 text-[14px] font-semibold hover:text-[#ff7349] transition-colors">
+                        Voltar ao topo
+
+                        <span class="w-12 h-12 border border-[#50564e] flex items-center justify-center text-xl">
+                            ↑
+                        </span>
+                    </a>
+
+                </div>
+
             </div>
 
-            <div>
-                <h4 class="mb-4 text-[9px] font-extrabold tracking-[2px] text-[#ff7048]">INFORMAÇÕES</h4>
-                <a href="#causas" class="block text-[10px] leading-loose text-[#999b91] hover:text-[#ff7048]">Causas</a>
-                <a href="#monitoramento" class="block text-[10px] leading-loose text-[#999b91] hover:text-[#ff7048]">Monitoramento</a>
-                <a href="#prevencao" class="block text-[10px] leading-loose text-[#999b91] hover:text-[#ff7048]">Prevenção</a>
-            </div>
+        </footer>
 
-            <div>
-                <h4 class="mb-4 text-[9px] font-extrabold tracking-[2px] text-[#ff7048]">PARA SABER MAIS</h4>
-                <a href="https://mapbiomas.org/" target="_blank" rel="noopener noreferrer" class="block text-[10px] leading-loose text-[#999b91] hover:text-[#ff7048]">MapBiomas Fogo</a>
-                <a href="https://www.gov.br/inpe/pt-br" target="_blank" rel="noopener noreferrer" class="block text-[10px] leading-loose text-[#999b91] hover:text-[#ff7048]">Programa Queimadas — INPE</a>
-            </div>
-        </div>
+    </div>
 
-        <div class="mx-auto mt-9 flex max-w-[1350px] flex-col justify-between gap-3 border-t border-[#30312c] pt-5 text-[10px] text-[#999b91] sm:flex-row">
-            <span>© 2026 Projeto Respiro.</span>
-            <a href="#inicio" class="text-[#ff7048]">Voltar ao topo ↑</a>
-        </div>
-    </footer>
 
-</div>
 
-<!-- LEAFLET -->
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <!-- ======================================= -->
+    <!-- JAVASCRIPT / VUE / LEAFLET -->
+    <!-- ======================================= -->
 
-<!-- VUE -->
-<script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
-<script>
-const { createApp } = Vue;
+    <script>
 
-createApp({
-    data() {
-        return {
-            estado: 'Todos os estados',
-            bioma: 'Todos os biomas',
-            periodo: 'Todos os períodos',
+        const { createApp } = Vue;
 
-            map: null,
-            markerLayer: null,
+        createApp({
 
-            // Dados demonstrativos, não são ocorrências reais.
-            focos: [
-                { lat: -3.1, lng: -60.0, estado: 'Amazonas', regiao: 'Norte', bioma: 'Amazônia', ano: '2024' },
-                { lat: -8.7, lng: -63.9, estado: 'Rondônia', regiao: 'Norte', bioma: 'Amazônia', ano: '2025' },
-                { lat: -10.2, lng: -48.3, estado: 'Tocantins', regiao: 'Norte', bioma: 'Cerrado', ano: '2024' },
-                { lat: -12.5, lng: -45.0, estado: 'Bahia', regiao: 'Nordeste', bioma: 'Caatinga', ano: '2025' },
-                { lat: -9.6, lng: -36.5, estado: 'Alagoas', regiao: 'Nordeste', bioma: 'Mata Atlântica', ano: '2024' },
-                { lat: -15.7, lng: -47.9, estado: 'Distrito Federal', regiao: 'Centro-Oeste', bioma: 'Cerrado', ano: '2026' },
-                { lat: -18.0, lng: -56.5, estado: 'Mato Grosso', regiao: 'Centro-Oeste', bioma: 'Pantanal', ano: '2025' },
-                { lat: -19.9, lng: -44.0, estado: 'Minas Gerais', regiao: 'Sudeste', bioma: 'Mata Atlântica', ano: '2024' },
-                { lat: -22.9, lng: -43.2, estado: 'Rio de Janeiro', regiao: 'Sudeste', bioma: 'Mata Atlântica', ano: '2026' },
-                { lat: -29.7, lng: -53.8, estado: 'Rio Grande do Sul', regiao: 'Sul', bioma: 'Pampa', ano: '2025' }
-            ]
-        };
-    },
+            data() {
 
-    mounted() {
-        this.iniciarMapa();
-    },
+                return {
 
-    watch: {
-        estado() {
-            this.atualizarMarcadores();
-        },
-        bioma() {
-            this.atualizarMarcadores();
-        },
-        periodo() {
-            this.atualizarMarcadores();
-        }
-    },
+                    estadoSelecionado: 'Todos',
 
-    methods: {
-        iniciarMapa() {
-            this.map = L.map('map', {
-                zoomControl: true,
-                scrollWheelZoom: true
-            }).setView([-14.2, -51.9], 4);
+                    biomaSelecionado: 'Todos',
 
-            L.tileLayer(
-                'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
-                {
-                    attribution: '&copy; OpenStreetMap contributors',
-                    maxZoom: 19
+                    periodoSelecionado: '2024',
+
+                    mapa: null,
+
+                    marcadores: [],
+
+                    nomeEstado: 'Brasil',
+
+                    focos: [
+
+                        {
+                            estado: 'RN',
+                            nome: 'Rio Grande do Norte',
+                            bioma: 'Caatinga',
+                            latitude: -5.7945,
+                            longitude: -35.2110
+                        },
+
+                        {
+                            estado: 'PI',
+                            nome: 'Piauí',
+                            bioma: 'Caatinga',
+                            latitude: -5.0892,
+                            longitude: -42.8019
+                        },
+
+                        {
+                            estado: 'BA',
+                            nome: 'Bahia',
+                            bioma: 'Caatinga',
+                            latitude: -12.9714,
+                            longitude: -38.5014
+                        },
+
+                        {
+                            estado: 'MT',
+                            nome: 'Mato Grosso',
+                            bioma: 'Cerrado',
+                            latitude: -15.6014,
+                            longitude: -56.0979
+                        },
+
+                        {
+                            estado: 'PA',
+                            nome: 'Pará',
+                            bioma: 'Amazônia',
+                            latitude: -1.4558,
+                            longitude: -48.4902
+                        },
+
+                        {
+                            estado: 'AM',
+                            nome: 'Amazonas',
+                            bioma: 'Amazônia',
+                            latitude: -3.1190,
+                            longitude: -60.0217
+                        },
+
+                        {
+                            estado: 'GO',
+                            nome: 'Goiás',
+                            bioma: 'Cerrado',
+                            latitude: -16.6869,
+                            longitude: -49.2648
+                        },
+
+                        {
+                            estado: 'MS',
+                            nome: 'Mato Grosso do Sul',
+                            bioma: 'Pantanal',
+                            latitude: -20.4697,
+                            longitude: -54.6201
+                        }
+
+                    ]
+
                 }
-            ).addTo(this.map);
 
-            this.markerLayer = L.layerGroup().addTo(this.map);
-            this.atualizarMarcadores();
+            },
 
-            setTimeout(() => {
-                this.map.invalidateSize();
-            }, 300);
-        },
 
-        atualizarMarcadores() {
-            if (!this.markerLayer) return;
+            mounted() {
 
-            this.markerLayer.clearLayers();
+                this.iniciarMapa();
 
-            const filtrados = this.focos.filter(foco => {
-                const estadoValido =
-                    this.estado === 'Todos os estados' ||
-                    foco.regiao === this.estado;
+            },
 
-                const biomaValido =
-                    this.bioma === 'Todos os biomas' ||
-                    foco.bioma === this.bioma;
 
-                const periodoValido =
-                    this.periodo === 'Todos os períodos' ||
-                    foco.ano === this.periodo;
+            methods: {
 
-                return estadoValido && biomaValido && periodoValido;
-            });
+                iniciarMapa() {
 
-            filtrados.forEach(foco => {
-                const marcador = L.circleMarker(
-                    [foco.lat, foco.lng],
-                    {
-                        radius: 7,
-                        color: '#ff7048',
-                        fillColor: '#ff7048',
-                        fillOpacity: 0.85,
-                        weight: 1.5
+                    this.mapa = L.map('mapa', {
+                        zoomControl: false
+                    }).setView([-14.5, -52], 4);
+
+                    L.tileLayer(
+                        'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
+                        {
+                            attribution: '&copy; OpenStreetMap &copy; CARTO',
+                            subdomains: 'abcd',
+                            maxZoom: 19
+                        }
+                    ).addTo(this.mapa);
+
+                    L.control.zoom({
+                        position: 'topright'
+                    }).addTo(this.mapa);
+
+                    this.atualizarMapa();
+
+                },
+
+
+                atualizarMapa() {
+
+                    if (!this.mapa) return;
+
+                    this.marcadores.forEach(marcador => {
+                        this.mapa.removeLayer(marcador);
+                    });
+
+                    this.marcadores = [];
+
+                    let focosFiltrados = this.focos.filter(foco => {
+
+                        const estadoCorreto =
+                            this.estadoSelecionado === 'Todos' ||
+                            foco.estado === this.estadoSelecionado;
+
+                        const biomaCorreto =
+                            this.biomaSelecionado === 'Todos' ||
+                            foco.bioma === this.biomaSelecionado;
+
+                        return estadoCorreto && biomaCorreto;
+
+                    });
+
+
+                    focosFiltrados.forEach(foco => {
+
+                        const marcador = L.circleMarker(
+                            [foco.latitude, foco.longitude],
+                            {
+                                radius: 7,
+                                color: '#ff7349',
+                                fillColor: '#ff7349',
+                                fillOpacity: 0.9,
+                                weight: 2
+                            }
+                        ).addTo(this.mapa);
+
+                        marcador.bindPopup(
+                            `<strong>${foco.nome}</strong><br>
+                            Bioma: ${foco.bioma}<br>
+                            Dados demonstrativos`
+                        );
+
+                        this.marcadores.push(marcador);
+
+                    });
+
+
+                    if (this.estadoSelecionado !== 'Todos') {
+
+                        const estado = this.focos.find(
+                            foco => foco.estado === this.estadoSelecionado
+                        );
+
+                        if (estado) {
+
+                            this.nomeEstado = estado.nome;
+
+                            this.mapa.setView(
+                                [estado.latitude, estado.longitude],
+                                6
+                            );
+
+                        }
+
+                    } else {
+
+                        this.nomeEstado = 'Brasil';
+
+                        this.mapa.setView([-14.5, -52], 4);
+
                     }
-                );
 
-                marcador.bindPopup(`
-                    <strong>${foco.estado}</strong><br>
-                    Região: ${foco.regiao}<br>
-                    Bioma: ${foco.bioma}<br>
-                    Ano demonstrativo: ${foco.ano}
-                `);
+                },
 
-                marcador.addTo(this.markerLayer);
-            });
-        },
 
-        compartilhar() {
-            if (navigator.share) {
-                navigator.share({
-                    title: 'Projeto Respiro',
-                    text: 'Conheça os impactos das queimadas!',
-                    url: window.location.href
-                }).catch(() => {});
-            } else if (navigator.clipboard) {
-                navigator.clipboard.writeText(window.location.href)
-                    .then(() => alert('Link copiado! Compartilhe esta causa.'))
-                    .catch(() => alert('Não foi possível copiar o link.'));
-            } else {
-                alert('Copie o endereço desta página para compartilhar.');
+                compartilharPagina() {
+
+                    if (navigator.share) {
+
+                        navigator.share({
+
+                            title: 'Projeto Respiro',
+
+                            text: 'Conheça os impactos das queimadas e saiba como ajudar a preveni-las.',
+
+                            url: window.location.href
+
+                        }).catch(() => { });
+
+                    } else {
+
+                        navigator.clipboard.writeText(window.location.href);
+
+                        alert('Link da página copiado!');
+
+                    }
+
+                }
+
             }
-        }
-    }
-}).mount('#app');
-</script>
+
+        }).mount('#app');
+
+    </script>
 
 </body>
+
 </html>
