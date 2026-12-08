@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>Respiro – A história por trás do projeto</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vue@3.4.21/dist/vue.global.prod.js"></script>
+
+  <script>
+    // Fonte padrão do site
+    tailwind.config = {
+      theme: { extend: { fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] } } },
+    };
+  </script>
+</head>
+
+<body class="bg-[#151817] font-sans text-white antialiased">
+
+  <div id="app" class="relative flex min-h-screen flex-col overflow-hidden">
+
+    <!-- Brilho laranja ao fundo (só decoração) -->
+    <div class="pointer-events-none absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-[#ff5a2c]/30 via-[#7a3416]/10 to-transparent"></div>
+
+    <!-- Topo -->
+    <header class="relative z-10 mx-auto flex w-full max-w-[1296px] items-center justify-between px-5 py-6">
+      <a href="Home.html" class="flex items-center" aria-label="Projeto Respiro — início">
+        <img src="assets/img/Marca.png" alt="Projeto Respiro" class="h-10 w-auto" />
+      </a>
+
+      <a href="Home.html" class="text-xs text-white/60 transition-colors hover:text-white">
+        Pular e ir para o site →
+      </a>
+    </header>
+
+    <!-- Conteúdo central -->
+    <main class="relative z-10 mx-auto flex w-full max-w-[1296px] flex-1 flex-col justify-center px-5 pb-16">
+
+      <p class="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#ff5a2c]">
+        Projeto Respiro · Zona Norte de Natal, RN
+      </p>
+
+      <h1 class="mt-6 max-w-3xl text-5xl font-bold leading-[1.05] text-[#f4f1ea] sm:text-6xl lg:text-7xl">
+        Todo fogo
+        <span class="block text-[#ff5a2c]">tem uma história.</span>
+      </h1>
+
+      <p class="mt-8 max-w-xl text-sm leading-7 text-white/70 sm:text-base">
+        Antes de virar um site, o Respiro foi pesquisa, conversa e muita tentativa. Venha conhecer o caminho que
+        percorremos para falar de queimadas, de natureza e das pessoas que vivem perto delas.
+      </p>
+
+      <!-- Botão principal -->
+      <div class="mt-10 flex flex-wrap items-center gap-6">
+        <a href="story.html"
+          class="inline-flex items-center gap-3 rounded-md bg-[#ff5a2c] px-6 py-3 text-sm font-semibold text-[#151817] transition-colors hover:bg-[#f4f1ea] focus:outline-none focus-visible:ring-2 focus-visible:ring-white">
+          Começar a história
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
+        </a>
+
+        <a href="Home.html" class="text-sm font-semibold text-[#f4f1ea] transition-colors hover:text-[#ff5a2c]">
+          Ver o site ↗
+        </a>
+      </div>
+
+      <!-- Prévia dos capítulos -->
+      <div class="mt-16 border-t border-[#2a302d] pt-6">
+        <p class="text-[10px] font-semibold uppercase tracking-[0.18em] text-white/50">O que você vai encontrar</p>
+
+        <ul class="mt-4 flex flex-wrap gap-3">
+          <li v-for="capitulo in capitulos" :key="capitulo"
+            class="rounded-full border border-[#2a302d] bg-[#1e2321] px-4 py-1.5 text-xs text-white/70">
+            {{ capitulo }}
+          </li>
+        </ul>
+      </div>
+
+    </main>
+
+  </div>
+
+  <script>
+    const { createApp } = Vue;
+
+    createApp({
+      data() {
+        return {
+          // Mesmos nomes dos cards da página story.html
+          capitulos: ['Pesquisas', 'Entrevistas', 'Bastidores', 'Jogo', 'Sobre', 'Imagens'],
+        };
+      },
+    }).mount('#app');
+  </script>
+
+</body>
+
+</html>

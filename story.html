@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>Respiro – A história do projeto</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vue@3.4.21/dist/vue.global.prod.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: { extend: { fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] } } },
+    };
+  </script>
+</head>
+
+<body class="bg-[#151817] font-sans text-white antialiased">
+
+  <div id="app">
+
+    <!-- Cabeçalho -->
+    <header class="border-b border-[#2a302d]">
+      <div class="mx-auto flex max-w-[1296px] items-center justify-between px-5 py-5">
+
+        <a href="Home.html" class="flex items-center" aria-label="Projeto Respiro — início">
+          <img src="assets/img/Marca.png" alt="Projeto Respiro" class="h-10 w-auto" />
+        </a>
+
+        <nav class="hidden items-center gap-6 text-xs lg:flex">
+          <a v-for="item in menu" :key="item.nome" :href="item.href" class="border-b-2 pb-2 transition-colors"
+            :class="item.ativo
+              ? 'border-[#ff5a2c] text-white'
+              : 'border-transparent text-white/60 hover:text-white'">
+            {{ item.nome }}
+          </a>
+        </nav>
+
+        <!-- Menu no celular -->
+        <details class="relative text-sm lg:hidden">
+          <summary class="cursor-pointer list-none px-2 py-1 text-xl" aria-label="Abrir menu">☰</summary>
+          <div class="absolute right-0 z-50 mt-3 flex w-44 flex-col border border-[#2a302d] bg-[#1e2321] p-2">
+            <a v-for="item in menu" :key="item.nome" :href="item.href" class="px-3 py-2 text-white/80 hover:text-white">{{ item.nome }}</a>
+          </div>
+        </details>
+
+        <a href="prevencao.html"
+          class="flex items-center gap-2 rounded-md border border-white/20 px-4 py-2 text-xs font-medium text-white transition-colors hover:border-[#ff5a2c] hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ff5a2c]">
+          Como ajudar
+          <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M7 17 17 7M8 7h9v9" />
+          </svg>
+        </a>
+
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-[1296px] px-5 pb-20">
+
+      <!-- Abertura -->
+      <section class="py-16">
+        <p class="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#ff5a2c]">
+          A história do projeto
+        </p>
+
+        <h1 class="mt-6 max-w-3xl text-4xl font-bold leading-[1.08] text-[#f4f1ea] sm:text-5xl lg:text-6xl">
+          O caminho até o
+          <span class="text-[#ff5a2c]">Respiro.</span>
+        </h1>
+
+        <p class="mt-8 max-w-xl text-sm leading-7 text-white/70">
+          Escolha um capítulo para conhecer como o projeto foi pensado, pesquisado e construído.
+        </p>
+      </section>
+
+      <!-- Cards dos capítulos -->
+      <section class="border-t border-[#2a302d] py-14">
+
+        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+
+          <button v-for="(card, indice) in cards" :key="card.id" type="button" @click="abrirCard(card.id)"
+            :aria-pressed="cardAberto === card.id"
+            class="rounded-2xl border p-7 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ff5a2c]"
+            :class="cardAberto === card.id
+              ? 'border-[#ff5a2c] bg-[#252b28]'
+              : 'border-[#2a302d]/50 bg-[#1e2321] hover:bg-[#252b28]'">
+
+            <div class="flex items-center justify-between">
+              <span class="h-10 w-10 text-[#ff5a2c]" v-html="icones[card.icone]"></span>
+              <span class="text-[10px] font-semibold tracking-wider text-white/40">0{{ indice + 1 }} /</span>
+            </div>
+
+            <h3 class="mt-6 text-lg font-semibold text-[#f4f1ea]">{{ card.titulo }}</h3>
+            <p class="mt-2 text-xs leading-6 text-white/70">{{ card.resumo }}</p>
+
+          </button>
+
+        </div>
+
+      </section>
+
+      <!-- Capítulo aberto -->
+      <section id="capitulo" class="scroll-mt-6 pb-4">
+
+        <!-- Nenhum card escolhido ainda -->
+        <p v-if="!capitulo" class="rounded-2xl border border-dashed border-[#2a302d] p-8 text-center text-xs text-white/50">
+          Clique em um dos cards acima para abrir o capítulo.
+        </p>
+
+        <article v-else class="grid gap-10 rounded-2xl border border-[#2a302d] bg-[#1e2321] p-7 md:p-10 lg:grid-cols-[1fr_1.2fr]">
+
+          <div>
+            <p class="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#ff5a2c]">
+              Capítulo
+            </p>
+
+            <h2 class="mt-3 text-2xl font-bold text-[#f4f1ea] sm:text-3xl">{{ capitulo.titulo }}</h2>
+
+            <p class="mt-5 text-xs leading-7 text-white/70">{{ capitulo.texto }}</p>
+
+            <ul class="mt-6 space-y-3">
+              <li v-for="topico in capitulo.topicos" :key="topico" class="flex gap-3 text-xs leading-6 text-white/70">
+                <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#ff5a2c]"></span>
+                {{ topico }}
+              </li>
+            </ul>
+
+            <!-- Link extra, quando o capítulo tiver (ex.: o jogo) -->
+            <a v-if="capitulo.link" :href="capitulo.link.href"
+              class="mt-8 inline-flex items-center gap-2 rounded-md bg-[#ff5a2c] px-5 py-2.5 text-xs font-semibold text-[#151817] transition-colors hover:bg-[#f4f1ea]">
+              {{ capitulo.link.texto }} <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <!-- Lado direito: documento, galeria ou espaço de destaque -->
+          <div>
+            <!-- Documento em PDF -->
+            <div v-if="capitulo.documento" class="flex h-full flex-col gap-3">
+              <iframe :src="capitulo.documento" :title="'Documento de ' + capitulo.titulo"
+                class="hidden h-[520px] w-full rounded-lg border border-[#2a302d] bg-white md:block"></iframe>
+              <a :href="capitulo.documento" target="_blank" rel="noopener"
+                class="inline-flex items-center justify-center gap-2 rounded-md bg-[#ff5a2c] px-5 py-3 text-xs font-semibold text-[#151817] transition-colors hover:bg-[#f4f1ea]">
+                Abrir documento completo (PDF) <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+
+            <div v-else-if="capitulo.galeria" class="grid gap-4"
+              :class="capitulo.fotoUnica ? 'mx-auto max-w-md grid-cols-1' : capitulo.galeriaRetrato ? 'grid-cols-2 sm:grid-cols-3' : 'grid-cols-2'">
+
+              <figure v-for="foto in capitulo.galeria" :key="foto.arquivo">
+                <button type="button" @click="fotoAmpliada = foto" :aria-label="'Ampliar: ' + foto.legenda"
+                  class="block w-full overflow-hidden rounded-lg bg-gradient-to-br from-[#2b2a24] via-[#4a3a2a] to-[#8a5a34]/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ff5a2c]"
+                  :class="capitulo.fotoUnica ? 'aspect-[3/4]' : capitulo.galeriaRetrato ? 'aspect-[2/3]' : 'h-40 sm:h-48'">
+                  <img :src="'assets/img/' + foto.arquivo" :alt="foto.legenda"
+                    class="h-full w-full object-cover transition-transform duration-300 hover:scale-[1.03]"
+                    @error="$event.target.style.display = 'none'" />
+                </button>
+                <figcaption class="mt-2 text-[10px] text-white/50">{{ foto.legenda }}</figcaption>
+              </figure>
+            </div>
+
+            <div v-else
+              class="flex h-full min-h-[240px] items-end rounded-lg bg-gradient-to-br from-[#2b2a24] via-[#5c3217] to-[#ff5a2c]/50 p-6">
+              <p class="text-[10px] uppercase tracking-wider text-white/60">{{ capitulo.titulo }} · Projeto Respiro</p>
+            </div>
+          </div>
+
+        </article>
+
+      </section>
+
+      <!-- Final -->
+      <section class="mt-14 border-t border-[#2a302d] pt-10">
+        <h2 class="text-xl font-bold text-[#f4f1ea]">Agora que você conhece a história…</h2>
+        <p class="mt-3 max-w-xl text-xs leading-7 text-white/70">
+          …veja o que as queimadas causam e como é possível evitá-las.
+        </p>
+
+        <div class="mt-6 flex flex-wrap gap-4">
+          <a href="impactos.html"
+            class="rounded-md border border-white/20 px-4 py-2 text-xs font-medium transition-colors hover:border-[#ff5a2c] hover:bg-white/10">
+            Ver os impactos
+          </a>
+          <a href="prevencao.html"
+            class="rounded-md border border-white/20 px-4 py-2 text-xs font-medium transition-colors hover:border-[#ff5a2c] hover:bg-white/10">
+            Como prevenir
+          </a>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Imagem ampliada: clique fora ou no X para fechar -->
+    <div v-if="fotoAmpliada" class="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-5"
+      role="dialog" aria-modal="true" @click.self="fotoAmpliada = null">
+
+      <figure class="max-h-full">
+        <img :src="'assets/img/' + fotoAmpliada.arquivo" :alt="fotoAmpliada.legenda"
+          class="max-h-[85vh] w-auto max-w-full rounded-lg" />
+        <figcaption class="mt-3 text-center text-xs text-white/70">{{ fotoAmpliada.legenda }}</figcaption>
+      </figure>
+
+      <button type="button" @click="fotoAmpliada = null" aria-label="Fechar imagem"
+        class="absolute right-5 top-5 rounded-md border border-white/30 px-3 py-1.5 text-sm text-white hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ff5a2c]">
+        ✕
+      </button>
+    </div>
+
+  </div>
+
+  <script>
+    const { createApp } = Vue;
+
+    // Monta o SVG de cada ícone (todos no mesmo estilo de contorno)
+    const montarIcone = (corpo) =>
+      `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="h-full w-full">${corpo}</svg>`;
+
+    createApp({
+
+      data() {
+        return {
+
+          // Qual card está aberto (vazio = nenhum)
+          cardAberto: '',
+
+          // Imagem aberta em tamanho grande (vazio = fechada)
+          fotoAmpliada: null,
+
+          menu: [
+            { nome: 'Início', href: 'Home.html', ativo: false },
+            { nome: 'História', href: 'introducao.html', ativo: true },
+            { nome: 'Impactos', href: 'impactos.html', ativo: false },
+            { nome: 'Prevenção', href: 'prevencao.html', ativo: false },
+            { nome: 'Aplicativo', href: 'aplicativo.html', ativo: false },
+            { nome: 'Sobre', href: 'story.html#sobre', ativo: false },
+          ],
+
+          icones: {
+            lupa: montarIcone('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>'),
+            microfone: montarIcone('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>'),
+            camera: montarIcone('<rect x="3" y="7" width="13" height="10" rx="2"/><path d="m16 11 5-3v8l-5-3"/>'),
+            controle: montarIcone('<rect x="2" y="7" width="20" height="10" rx="4"/><path d="M7 10v4M5 12h4M16 11h.01M18 13h.01"/>'),
+            pessoas: montarIcone('<circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0M16 5a3 3 0 0 1 0 6M18 20a6 6 0 0 0-2-4.5"/>'),
+            imagem: montarIcone('<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="m4 18 5-5 4 4 3-3 4 4"/>'),
+          },
+
+          // Os seis capítulos. Edite os textos aqui para ajustar o conteúdo.
+          cards: [
+            {
+              id: 'pesquisas',
+              icone: 'lupa',
+              titulo: 'Pesquisas',
+              resumo: 'Os dados e estudos que deram base ao projeto.',
+              texto: 'Tudo começou com pesquisa. O grupo buscou informações sobre as queimadas na Zona Norte de Natal para entender por que elas acontecem e quem elas atingem.',
+              topicos: [
+                'Causas das queimadas em terrenos baldios e áreas verdes',
+                'Efeitos no meio ambiente e na saúde da população',
+                'Ocorrências na rede elétrica, com dados da Neoenergia Cosern',
+                'Medidas de prevenção e canais de denúncia',
+              ],
+              documento: 'assets/docs/pesquisas.pdf',
+            },
+            {
+              id: 'entrevistas',
+              icone: 'microfone',
+              titulo: 'Entrevistas',
+              resumo: 'Conversas com quem vive o problema de perto.',
+              texto: 'Além dos números, o projeto ouviu pessoas. Aqui ficam os relatos e as conversas feitas durante a pesquisa.',
+              topicos: [
+                'Relatos de moradores',
+                'Conversas com profissionais da área',
+                'O que aprendemos ouvindo cada um',
+              ],
+              documento: 'assets/docs/Entrevistas - Gefnoria e Atlas.pdf',
+            },
+            {
+              id: 'bastidores',
+              icone: 'camera',
+              titulo: 'Bastidores',
+              resumo: 'Como o Respiro foi construído, passo a passo.',
+              texto: 'Um olhar para o que não aparece no site: as ideias, as dúvidas e as etapas até chegar ao resultado final.',
+              topicos: [
+                'Do primeiro rascunho às páginas prontas',
+                'Escolhas de texto, cores e imagens',
+                'Desafios do caminho',
+              ],
+              galeria: [
+                { arquivo: 'Captura de tela 2026-12-08 111115.png', legenda: 'Página final do projeto Respiro' },
+                { arquivo: 'bastidor3.jpeg', legenda: 'QR Code para acessar o Instagram do projeto' },
+                { arquivo: 'bastidor2.jpeg', legenda: 'Desenvolvimento da identidade visual — versão detalhada da marca' },
+                { arquivo: 'bastidor1.jpeg', legenda: 'Desenvolvimento da identidade visual — versão alternativa da marca' },
+              ],
+            },
+            {
+              id: 'jogo',
+              icone: 'controle',
+              titulo: 'Jogo',
+              resumo: 'Aprender sobre prevenção de um jeito divertido.',
+              texto: 'Para falar de queimadas de um jeito leve, o projeto também criou um jogo de cartas com duas turmas: Geovorazes e Geowarts. Cada carta traz um tema ligado ao assunto.',
+              topicos: [
+                'Geovorazes: mundo tecnológico e controle vs. crime',
+                'Geowarts: literatura, a Zona Norte e os dois lados da destruição',
+                'Clique em uma carta para vê-la em tamanho maior',
+              ],
+              // Cartas são verticais (2:3), então a galeria não corta as imagens
+              galeriaRetrato: true,
+              galeria: [
+                { arquivo: 'tecnologico.jpeg', legenda: 'Geovorazes · Adentrando o mundo tecnológico' },
+                { arquivo: 'literatura.jpeg', legenda: 'Geowarts · Literatura' },
+                { arquivo: 'zn.jpeg', legenda: 'Geowarts · Entrando na Zona Norte' },
+                { arquivo: 'controlevscrime.jpeg', legenda: 'Geovorazes · Controle vs Crime' },
+                { arquivo: 'doislados.jpeg', legenda: 'Geowarts · Os dois lados da destruição' },
+              ],
+            },
+            {
+              id: 'sobre',
+              icone: 'pessoas',
+              titulo: 'Sobre',
+              resumo: 'Quem faz o projeto e por que ele existe.',
+              texto: 'O Projeto Respiro nasceu da vontade de informar e proteger através da magia e sobrevivência. Aqui você conhece quem está por trás dele e qual é o nosso objetivo.',
+              topicos: [
+                'Quem somos',
+                'Por que falar de queimadas na Zona Norte de Natal',
+                'Como você pode ajudar',
+              ],
+              fotoUnica: true,
+              galeria: [
+                { arquivo: 'gefnoria.jpeg', legenda: 'Equipe Gefnoria trabalhando no site' },
+              ],
+            },
+            {
+              id: 'imagens',
+              icone: 'imagem',
+              titulo: 'Imagens',
+              resumo: 'O registro visual das queimadas e da prevenção.',
+              texto: 'As imagens ajudam a contar o que as palavras não alcançam. Veja o registro visual usado ao longo do projeto.',
+              topicos: [
+                'Queimadas em áreas de vegetação',
+                'Fumaça perto das casas',
+                'Combate a incêndios',
+              ],
+              galeria: [
+                { arquivo: 'Queimada vegetação.png', legenda: 'Queimada em área de vegetação' },
+                { arquivo: 'Vegetação queimada.png', legenda: 'Vegetação atingida pelo fogo' },
+                { arquivo: 'Fumaça no bairro.png', legenda: 'Fumaça em área residencial' },
+                { arquivo: 'Foto Bombeiro prevenção.png', legenda: 'Combate a incêndio' },
+              ],
+            },
+          ],
+
+        };
+      },
+
+      computed: {
+        // Dados completos do card que está aberto
+        capitulo() {
+          return this.cards.find((card) => card.id === this.cardAberto) || null;
+        },
+      },
+
+      methods: {
+        // Abre o card clicado e leva a tela até o texto do capítulo
+        abrirCard(id) {
+          this.cardAberto = id;
+          history.replaceState(null, '', '#' + id);
+          this.$nextTick(() => {
+            document.getElementById('capitulo').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+        },
+      },
+
+      mounted() {
+        // Tecla Esc fecha a imagem ampliada
+        document.addEventListener('keydown', (evento) => {
+          if (evento.key === 'Escape') this.fotoAmpliada = null;
+        });
+
+        // Se o endereço vier com #jogo, #imagens etc., já abre esse capítulo
+        const abrirPeloEndereco = () => {
+          const id = location.hash.replace('#', '');
+          if (this.cards.some((card) => card.id === id)) this.abrirCard(id);
+        };
+        window.addEventListener('hashchange', abrirPeloEndereco);
+        abrirPeloEndereco();
+      },
+
+    }).mount('#app');
+  </script>
+
+</body>
+
+</html>

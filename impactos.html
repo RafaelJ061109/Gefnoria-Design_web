@@ -29,13 +29,21 @@
           <img src="assets/img/Marca.png" alt="Projeto Respiro" class="h-10 w-auto" />
         </a>
 
-        <nav class="hidden items-center gap-8 text-xs sm:flex">
+        <nav class="hidden items-center gap-6 text-xs lg:flex">
           <a v-for="item in menu" :key="item.nome" :href="item.href" class="border-b-2 pb-2 transition-colors" :class="item.ativo
                            ? 'border-[#ff5a2c] text-white'
                            : 'border-transparent text-white/60 hover:text-white'">
             {{ item.nome }}
           </a>
         </nav>
+
+        <!-- Menu no celular -->
+        <details class="relative text-sm lg:hidden">
+          <summary class="cursor-pointer list-none px-2 py-1 text-xl" aria-label="Abrir menu">☰</summary>
+          <div class="absolute right-0 z-50 mt-3 flex w-44 flex-col border border-[#2a302d] bg-[#1e2321] p-2">
+            <a v-for="item in menu" :key="item.nome" :href="item.href" class="px-3 py-2 text-white/80 hover:text-white">{{ item.nome }}</a>
+          </div>
+        </details>
 
         <a href="prevencao.html"
           class="btn btn-outline btn-sm gap-2 rounded-md border-white/20 px-4 text-xs font-medium text-white hover:border-[#ff5a2c] hover:bg-white/10">
@@ -306,9 +314,11 @@
 
           menu: [
             { nome: 'Início', href: 'Home.html', ativo: false },
+            { nome: 'História', href: 'introducao.html', ativo: false },
             { nome: 'Impactos', href: 'impactos.html', ativo: true },
             { nome: 'Prevenção', href: 'prevencao.html', ativo: false },
-            { nome: 'Sobre', href: 'Home.html#sobre', ativo: false },
+            { nome: 'Aplicativo', href: 'aplicativo.html', ativo: false },
+            { nome: 'Sobre', href: 'story.html#sobre', ativo: false },
           ],
 
           etapas: [
