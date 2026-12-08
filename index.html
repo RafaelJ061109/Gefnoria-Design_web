@@ -18,7 +18,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <!-- Leaflet -->
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" onerror="this.onerror=null;this.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';">
 
     <!-- Vue -->
     <script src="https://cdn.jsdelivr.net/npm/vue@3.4.21/dist/vue.global.prod.js"></script>
@@ -763,7 +763,12 @@
                             <!-- Área do mapa -->
                             <div class="relative">
 
-                                <div id="mapa" class="w-full h-[480px] md:h-[560px] z-0"></div>
+                                <div id="mapa" class="w-full h-[480px] md:h-[560px] z-0" style="height:560px; min-height:480px; width:100%; background:#1c211d;" role="application" aria-label="Mapa demonstrativo de focos de queimadas no Brasil"></div>
+
+                                <p v-if="erroMapa"
+                                    class="absolute inset-0 z-[600] flex items-center justify-center bg-[#131614] p-6 text-center text-[14px] text-[#b7bcb2]">
+                                    Não foi possível carregar o mapa. Verifique sua conexão com a internet e recarregue a página.
+                                </p>
 
                                 <!-- Legenda -->
                                 <div
@@ -1197,148 +1202,132 @@
     <!-- JAVASCRIPT / VUE / LEAFLET -->
     <!-- ======================================= -->
 
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" onerror="this.onerror=null;this.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';"></script>
 
     <script>
-
-        const { createApp } = Vue;
+        const { createApp, markRaw, nextTick } = Vue;
 
         createApp({
-
             data() {
-
                 return {
-
                     estadoSelecionado: 'Todos',
-
                     biomaSelecionado: 'Todos',
-
                     periodoSelecionado: '2024',
-
                     mapa: null,
-
+                    erroMapa: false,
                     marcadores: [],
-
+                    camadaBase: null,
+                    camadaAlternativaAtivada: false,
                     nomeEstado: 'Brasil',
-
                     focos: [
-
-                        {
-                            estado: 'RN',
-                            nome: 'Rio Grande do Norte',
-                            bioma: 'Caatinga',
-                            latitude: -5.7945,
-                            longitude: -35.2110
-                        },
-
-                        {
-                            estado: 'PI',
-                            nome: 'Piauí',
-                            bioma: 'Caatinga',
-                            latitude: -5.0892,
-                            longitude: -42.8019
-                        },
-
-                        {
-                            estado: 'BA',
-                            nome: 'Bahia',
-                            bioma: 'Caatinga',
-                            latitude: -12.9714,
-                            longitude: -38.5014
-                        },
-
-                        {
-                            estado: 'MT',
-                            nome: 'Mato Grosso',
-                            bioma: 'Cerrado',
-                            latitude: -15.6014,
-                            longitude: -56.0979
-                        },
-
-                        {
-                            estado: 'PA',
-                            nome: 'Pará',
-                            bioma: 'Amazônia',
-                            latitude: -1.4558,
-                            longitude: -48.4902
-                        },
-
-                        {
-                            estado: 'AM',
-                            nome: 'Amazonas',
-                            bioma: 'Amazônia',
-                            latitude: -3.1190,
-                            longitude: -60.0217
-                        },
-
-                        {
-                            estado: 'GO',
-                            nome: 'Goiás',
-                            bioma: 'Cerrado',
-                            latitude: -16.6869,
-                            longitude: -49.2648
-                        },
-
-                        {
-                            estado: 'MS',
-                            nome: 'Mato Grosso do Sul',
-                            bioma: 'Pantanal',
-                            latitude: -20.4697,
-                            longitude: -54.6201
-                        }
-
+                        { estado: 'RN', nome: 'Rio Grande do Norte', bioma: 'Caatinga', latitude: -5.7945, longitude: -35.2110 },
+                        { estado: 'PI', nome: 'Piauí', bioma: 'Caatinga', latitude: -5.0892, longitude: -42.8019 },
+                        { estado: 'BA', nome: 'Bahia', bioma: 'Caatinga', latitude: -12.9714, longitude: -38.5014 },
+                        { estado: 'MT', nome: 'Mato Grosso', bioma: 'Cerrado', latitude: -15.6014, longitude: -56.0979 },
+                        { estado: 'PA', nome: 'Pará', bioma: 'Amazônia', latitude: -1.4558, longitude: -48.4902 },
+                        { estado: 'AM', nome: 'Amazonas', bioma: 'Amazônia', latitude: -3.1190, longitude: -60.0217 },
+                        { estado: 'GO', nome: 'Goiás', bioma: 'Cerrado', latitude: -16.6869, longitude: -49.2648 },
+                        { estado: 'MS', nome: 'Mato Grosso do Sul', bioma: 'Pantanal', latitude: -20.4697, longitude: -54.6201 }
                     ]
-
-                }
-
+                };
             },
-
 
             mounted() {
+                // Aguarda o Vue concluir a renderização do elemento #mapa.
+                nextTick(() => {
+                    if (typeof window.L === 'undefined') {
+                        this.erroMapa = true;
+                        console.error('Leaflet não foi carregado. Verifique a conexão ou o bloqueio do CDN.');
+                        return;
+                    }
 
-                this.iniciarMapa();
+                    try {
+                        this.iniciarMapa();
 
+                        // O mapa pode ser criado antes de o layout terminar de calcular as dimensões.
+                        const ajustarMapa = () => {
+                            if (this.mapa) this.mapa.invalidateSize({ pan: false });
+                        };
+
+                        requestAnimationFrame(ajustarMapa);
+                        setTimeout(ajustarMapa, 350);
+                        window.addEventListener('load', ajustarMapa);
+                        window.addEventListener('resize', ajustarMapa);
+                    } catch (erro) {
+                        this.erroMapa = true;
+                        console.error('Falha ao iniciar o mapa:', erro);
+                    }
+                });
             },
 
+            beforeUnmount() {
+                window.removeEventListener('resize', this.ajustarMapa);
+                if (this.mapa) {
+                    this.mapa.remove();
+                    this.mapa = null;
+                }
+            },
 
             methods: {
-
                 iniciarMapa() {
+                    const elemento = document.getElementById('mapa');
+                    if (!elemento) throw new Error('O elemento #mapa não foi encontrado.');
 
-                    this.mapa = L.map('mapa', {
-                        zoomControl: false
-                    }).setView([-14.5, -52], 4);
+                    // Evita o erro "Map container is already initialized".
+                    if (elemento._leaflet_id) {
+                        elemento._leaflet_id = null;
+                        elemento.innerHTML = '';
+                    }
 
-                    L.tileLayer(
-                        'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
+                    this.mapa = markRaw(
+                        L.map(elemento, {
+                            zoomControl: false,
+                            preferCanvas: true
+                        }).setView([-14.5, -52], 4)
+                    );
+
+                    // OpenStreetMap como camada principal.
+                    this.camadaBase = L.tileLayer(
+                        'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
                         {
-                            attribution: '&copy; OpenStreetMap &copy; CARTO',
-                            subdomains: 'abcd',
-                            maxZoom: 19
+                            attribution: '&copy; OpenStreetMap contributors',
+                            subdomains: 'abc',
+                            maxZoom: 19,
+                            crossOrigin: true
                         }
-                    ).addTo(this.mapa);
+                    );
 
-                    L.control.zoom({
-                        position: 'topright'
-                    }).addTo(this.mapa);
+                    this.camadaBase.on('tileerror', () => {
+                        // Se o servidor principal falhar, tenta CARTO uma única vez.
+                        if (!this.camadaAlternativaAtivada && this.mapa) {
+                            this.camadaAlternativaAtivada = true;
+                            this.mapa.removeLayer(this.camadaBase);
+                            this.camadaBase = L.tileLayer(
+                                'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
+                                {
+                                    attribution: '&copy; OpenStreetMap &copy; CARTO',
+                                    subdomains: 'abcd',
+                                    maxZoom: 19
+                                }
+                            ).addTo(this.mapa);
+                        }
+                    });
 
+                    this.camadaBase.addTo(this.mapa);
+
+                    L.control.zoom({ position: 'topright' }).addTo(this.mapa);
                     this.atualizarMapa();
-
                 },
 
-
                 atualizarMapa() {
-
                     if (!this.mapa) return;
 
                     this.marcadores.forEach(marcador => {
-                        this.mapa.removeLayer(marcador);
+                        if (this.mapa.hasLayer(marcador)) this.mapa.removeLayer(marcador);
                     });
-
                     this.marcadores = [];
 
-                    let focosFiltrados = this.focos.filter(foco => {
-
+                    const focosFiltrados = this.focos.filter(foco => {
                         const estadoCorreto =
                             this.estadoSelecionado === 'Todos' ||
                             foco.estado === this.estadoSelecionado;
@@ -1348,13 +1337,10 @@
                             foco.bioma === this.biomaSelecionado;
 
                         return estadoCorreto && biomaCorreto;
-
                     });
 
-
                     focosFiltrados.forEach(foco => {
-
-                        const marcador = L.circleMarker(
+                        const marcador = markRaw(L.circleMarker(
                             [foco.latitude, foco.longitude],
                             {
                                 radius: 7,
@@ -1363,75 +1349,50 @@
                                 fillOpacity: 0.9,
                                 weight: 2
                             }
-                        ).addTo(this.mapa);
+                        ).addTo(this.mapa));
 
                         marcador.bindPopup(
-                            `<strong>${foco.nome}</strong><br>
-                            Bioma: ${foco.bioma}<br>
-                            Dados demonstrativos`
+                            `<strong>${foco.nome}</strong><br>Bioma: ${foco.bioma}<br>Localização demonstrativa`
                         );
 
                         this.marcadores.push(marcador);
-
                     });
 
-
                     if (this.estadoSelecionado !== 'Todos') {
-
                         const estado = this.focos.find(
                             foco => foco.estado === this.estadoSelecionado
                         );
 
                         if (estado) {
-
                             this.nomeEstado = estado.nome;
-
-                            this.mapa.setView(
-                                [estado.latitude, estado.longitude],
-                                6
-                            );
-
+                            this.mapa.setView([estado.latitude, estado.longitude], 6);
                         }
-
                     } else {
-
                         this.nomeEstado = 'Brasil';
-
                         this.mapa.setView([-14.5, -52], 4);
-
                     }
 
+                    // Corrige dimensões quando o usuário altera filtros ou o layout muda.
+                    requestAnimationFrame(() => this.mapa && this.mapa.invalidateSize({ pan: false }));
                 },
 
-
                 compartilharPagina() {
-
                     if (navigator.share) {
-
                         navigator.share({
-
                             title: 'Projeto Respiro',
-
                             text: 'Conheça os impactos das queimadas e saiba como ajudar a preveni-las.',
-
                             url: window.location.href
-
-                        }).catch(() => { });
-
+                        }).catch(() => {});
+                    } else if (navigator.clipboard && window.isSecureContext) {
+                        navigator.clipboard.writeText(window.location.href)
+                            .then(() => alert('Link da página copiado!'))
+                            .catch(() => alert('Não foi possível copiar o link automaticamente.'));
                     } else {
-
-                        navigator.clipboard.writeText(window.location.href);
-
-                        alert('Link da página copiado!');
-
+                        alert('Copie o endereço da página diretamente na barra do navegador.');
                     }
-
                 }
-
             }
-
         }).mount('#app');
-
     </script>
 
 </body>
