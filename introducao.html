@@ -31,11 +31,11 @@
 
     <!-- Topo -->
     <header class="relative z-10 mx-auto flex w-full max-w-[1296px] items-center justify-between px-5 py-6">
-      <a href="Home.html" class="flex items-center" aria-label="Projeto Respiro — início">
+      <a href="index.html" class="flex items-center" aria-label="Projeto Respiro — início">
         <img src="assets/img/Marca.png" alt="Projeto Respiro" class="h-10 w-auto" />
       </a>
 
-      <a href="Home.html" class="text-xs text-white/60 transition-colors hover:text-white">
+      <a href="index.html" class="text-xs text-white/60 transition-colors hover:text-white">
         Pular e ir para o site →
       </a>
     </header>
@@ -67,7 +67,7 @@
           </svg>
         </a>
 
-        <a href="Home.html" class="text-sm font-semibold text-[#f4f1ea] transition-colors hover:text-[#ff5a2c]">
+        <a href="index.html" class="text-sm font-semibold text-[#f4f1ea] transition-colors hover:text-[#ff5a2c]">
           Ver o site ↗
         </a>
       </div>
@@ -77,9 +77,11 @@
         <p class="text-[10px] font-semibold uppercase tracking-[0.18em] text-white/50">O que você vai encontrar</p>
 
         <ul class="mt-4 flex flex-wrap gap-3">
-          <li v-for="capitulo in capitulos" :key="capitulo"
-            class="rounded-full border border-[#2a302d] bg-[#1e2321] px-4 py-1.5 text-xs text-white/70">
-            {{ capitulo }}
+          <li v-for="capitulo in capitulos" :key="capitulo.id">
+            <a :href="'story.html#' + capitulo.id"
+              class="inline-block rounded-full border border-[#2a302d] bg-[#1e2321] px-4 py-1.5 text-xs text-white/70 transition-colors hover:border-[#ff5a2c] hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ff5a2c]">
+              {{ capitulo.nome }}
+            </a>
           </li>
         </ul>
       </div>
@@ -94,8 +96,15 @@
     createApp({
       data() {
         return {
-          // Mesmos nomes dos cards da página story.html
-          capitulos: ['Pesquisas', 'Entrevistas', 'Bastidores', 'Jogo', 'Sobre', 'Imagens'],
+          // Cada capítulo abre direto o card correspondente em story.html
+          capitulos: [
+            { id: 'pesquisas', nome: 'Pesquisas' },
+            { id: 'entrevistas', nome: 'Entrevistas' },
+            { id: 'bastidores', nome: 'Bastidores' },
+            { id: 'jogo', nome: 'Jogo' },
+            { id: 'sobre', nome: 'Sobre' },
+            { id: 'imagens', nome: 'Imagens' },
+          ],
         };
       },
     }).mount('#app');

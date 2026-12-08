@@ -1,8 +1,10 @@
-# Grupos, Gefnoria(informatica 2v) e Atlas(comércio 2m)
+# Projeto Respiro
 
-# Apresentamos aqui a proposta de problema e solução do subtema: ##Queimadas/pequenos incendios na Zona Norte de Natal - RN
+Grupos: Gefnoria (informática 2v) e Atlas (comércio 2m).
 
-# Proposta de Problema e Solução: ##Queimadas na Zona Norte de Natal – RN
+Apresentamos aqui a proposta de problema e solução do subtema: **queimadas e pequenos incêndios na Zona Norte de Natal – RN**.
+
+# Proposta de Problema e Solução: Queimadas na Zona Norte de Natal – RN
 
 ## 1. Introdução
 
@@ -43,9 +45,9 @@ Existem diferentes fatores que contribuem para o surgimento das queimadas na Zon
 4. Fatores climáticos: as altas temperaturas, a baixa umidade do ar e a falta de chuvas favorecem o ressecamento da vegetação e a propagação do fogo.
 5. Falta de conscientização: parte da população desconhece os riscos ambientais e à saúde provocados pela prática de queimadas.
 
-Um exemplo concreto aconteceu em novembro de 2024, quando o Corpo de Bombeiros atendeu a um incêndio em um terreno baldio na Avenida Moema Tinoco, no bairro Pajuçara. As chamas ameaçavam se espalhar em direção às residências próximas.&#x20;
+Um exemplo concreto aconteceu em novembro de 2024, quando o Corpo de Bombeiros atendeu a um incêndio em um terreno baldio na Avenida Moema Tinoco, no bairro Pajuçara. As chamas ameaçavam se espalhar em direção às residências próximas.
 
-Além disso, o problema não se limita à Zona Norte: segundo dados divulgados pelo Corpo de Bombeiros, o Rio Grande do Norte registrou 1.863 incêndios em vegetação entre janeiro e setembro de 2026, um aumento de 21,4% em comparação ao mesmo período de 2025. Esse número representa todo o estado, não apenas Natal.&#x20;
+Além disso, o problema não se limita à Zona Norte: segundo dados divulgados pelo Corpo de Bombeiros, o Rio Grande do Norte registrou 1.863 incêndios em vegetação entre janeiro e setembro de 2026, um aumento de 21,4% em comparação ao mesmo período de 2025. Esse número representa todo o estado, não apenas Natal.
 
 ## 6. Proposta de solução
 
@@ -53,31 +55,31 @@ Para diminuir as queimadas na Zona Norte de Natal, propõe-se a criação de um 
 
 O projeto pode ser desenvolvido por meio das seguintes ações:
 
-1\. Campanhas de conscientização
+**1. Campanhas de conscientização**
 
 - Realizar palestras em escolas e comunidades sobre os riscos das queimadas.
 - Produzir cartazes, panfletos e publicações para as redes sociais.
 - Orientar a população sobre os perigos de queimar lixo e vegetação.
 
-2\. Limpeza e manutenção de terrenos
+**2. Limpeza e manutenção de terrenos**
 
 - Incentivar os proprietários a manter seus terrenos limpos.
 - Solicitar à Prefeitura a limpeza de terrenos públicos e a fiscalização dos espaços abandonados.
 - Promover ações comunitárias de coleta de lixo e descarte adequado de resíduos, sem utilização de fogo.
 
-3\. Fiscalização e denúncias
+**3. Fiscalização e denúncias**
 
 - Reforçar a fiscalização em áreas com histórico de queimadas.
 - Incentivar os moradores a denunciar práticas irregulares aos órgãos responsáveis.
 - Aplicar as medidas previstas na legislação contra quem provoca queimadas ilegais.
 
-4\. Monitoramento de áreas de risco
+**4. Monitoramento de áreas de risco**
 
 - Identificar terrenos com grande acúmulo de vegetação seca e lixo.
 - Criar um registro comunitário de locais onde ocorrem incêndios frequentemente.
 - Comunicar rapidamente os órgãos responsáveis quando houver focos de incêndio.
 
-5\. Participação das escolas e comunidades
+**5. Participação das escolas e comunidades**
 
 - Desenvolver projetos de educação ambiental.
 - Organizar atividades sobre preservação da vegetação e proteção dos animais.
@@ -111,11 +113,10 @@ Com a aplicação dessas medidas, espera-se alcançar os seguintes resultados:
 
 A proposta também pode se apoiar em iniciativas que já existem:
 
-- Lei Municipal nº 7.686/2024: institui a Semana Municipal de Conscientização, Prevenção e Combate às Queimadas Urbanas em Natal. A lei prevê campanhas educativas, fiscalização e redução dos impactos das queimadas na saúde e no meio ambiente.&#x20;
+- Lei Municipal nº 7.686/2024: institui a Semana Municipal de Conscientização, Prevenção e Combate às Queimadas Urbanas em Natal. A lei prevê campanhas educativas, fiscalização e redução dos impactos das queimadas na saúde e no meio ambiente.
 
-  Câmara Municipal de Natal
 
-- Programa RN Sem Chamas: instituído pelo Decreto Estadual nº 34.942/2025, busca reduzir incêndios florestais e queimadas no Rio Grande do Norte, promovendo prevenção, educação ambiental e integração entre órgãos públicos.&#x20;
+- Programa RN Sem Chamas: instituído pelo Decreto Estadual nº 34.942/2025, busca reduzir incêndios florestais e queimadas no Rio Grande do Norte, promovendo prevenção, educação ambiental e integração entre órgãos públicos.
 
 ## 10. Conclusão
 
@@ -132,3 +133,16 @@ Portanto, a proposta apresentada busca unir o poder público e a comunidade em a
 3. [Agora RN – Incêndios atingem terrenos baldios na Zona Norte de Natal](https://agorarn.com.br/ultimas/incendios-terrenos-baldios-zona-norte-natal).
 4. [Tribuna do Norte – Incêndios em vegetação aumentam 21,4% no RN em 2026](https://tribunadonorte.com.br/rio-grande-do-norte/incendios-em-vegetacao-aumentam-214-no-rn-nos-primeiros-nove-meses-de-2026).
 5. [Decreto Estadual nº 34.942/2025 – RN Sem Chamas](https://www.legisweb.com.br/legislacao/?id=484252).
+
+## Estrutura do site
+
+| Página | Conteúdo |
+| ------ | -------- |
+| `index.html` | Página inicial: dados, impactos, causas, mapa e prevenção |
+| `introducao.html` | Abertura da história do projeto |
+| `story.html` | Capítulos: pesquisas, entrevistas, bastidores, jogo, sobre e imagens |
+| `impactos.html` | Impactos das queimadas no meio ambiente, na população e na rede elétrica |
+| `prevencao.html` | Como prevenir, o que fazer em caso de incêndio e contatos de emergência |
+| `aplicativo.html` | Proposta do aplicativo (projeto futuro) |
+
+As imagens ficam em `assets/img/` e os PDFs em `assets/docs/`.

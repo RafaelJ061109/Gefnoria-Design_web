@@ -32,7 +32,7 @@
       <div class="navbar mx-auto flex max-w-[1440px] justify-between px-5 py-6 md:px-[74px]">
 
         <!-- Logo -->
-        <a href="Home.html" class="flex items-center" aria-label="Projeto Respiro - início">
+        <a href="index.html" class="flex items-center" aria-label="Projeto Respiro - início">
           <img src="assets/img/Marca.png" alt="Projeto Respiro" class="h-10 w-auto" />
         </a>
 
@@ -99,7 +99,8 @@
           <div
             class="relative h-64 overflow-hidden rounded-2xl bg-gradient-to-br from-[#3b2a20] via-[#7a3416] to-[#ff5a2c]/60 sm:h-80 md:h-[478px]">
 
-            <img src="assets/img/Foto Bombeiro prevenção.png" alt="Foto da prevenção">
+            <img src="assets/img/Foto Bombeiro prevenção.png" alt="Bombeiro combatendo incêndio em área de vegetação"
+              class="h-full w-full object-cover" />
 
           </div>
 
@@ -243,6 +244,17 @@
           Juntos, podemos manter o fogo longe e a vida em primeiro lugar.
         </p>
 
+        <div class="mt-8 flex flex-wrap gap-4">
+          <a href="aplicativo.html"
+            class="inline-flex items-center gap-2 rounded-md bg-[#ff5a2c] px-5 py-3 text-sm font-semibold text-[#151817] transition-colors hover:bg-[#f4f1ea]">
+            Conheça o aplicativo <span aria-hidden="true">→</span>
+          </a>
+          <a href="impactos.html"
+            class="rounded-md border border-white/20 px-5 py-3 text-sm font-medium transition-colors hover:border-[#ff5a2c] hover:bg-white/10">
+            Rever os impactos
+          </a>
+        </div>
+
       </section>
 
     </main>
@@ -274,13 +286,9 @@
 
         return {
 
-          // Imagem principal
-          imagemHero: 'queimada.jpg',
-          imagemHeroVisivel: true,
-
           // Menu de navegação
           menu: [
-            { nome: 'Início', href: 'Home.html', ativo: false },
+            { nome: 'Início', href: 'index.html', ativo: false },
             { nome: 'História', href: 'introducao.html', ativo: false },
             { nome: 'Impactos', href: 'impactos.html', ativo: false },
             { nome: 'Prevenção', href: 'prevencao.html', ativo: true },
@@ -363,7 +371,7 @@
             {
               icone: 'megafone',
               titulo: 'Denuncie queimadas irregulares',
-              texto: 'Comunicações também podem ser feitas à SEMURB e à Ouvidoria Municipal.'
+              texto: 'Ao presenciar uma queimada irregular, denuncie aos órgãos responsáveis. Comunicações também podem ser feitas à SEMURB e à Ouvidoria Municipal.'
             }
 
           ],

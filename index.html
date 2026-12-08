@@ -7,7 +7,7 @@
     <title>Respiro — O fogo deixa marcas</title>
 
     <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
 
     <!-- daisyUI -->
     <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.24/dist/full.min.css" rel="stylesheet">
@@ -21,7 +21,7 @@
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 
     <!-- Vue -->
-    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vue@3.4.21/dist/vue.global.prod.js"></script>
 
     <meta name="theme-color" content="#131614">
 </head>
@@ -39,14 +39,14 @@
             <div class="h-[88px] flex items-center justify-between border-b border-[#343933]">
 
                 <!-- Marca -->
-                <a href="Home.html" class="flex items-center gap-3">
+                <a href="index.html" class="flex items-center gap-3">
                     <img src="assets/img/Marca.png" alt="Projeto Respiro" class="w-[132px] object-contain">
                 </a>
 
                 <!-- Menu -->
                 <nav class="hidden lg:flex items-center gap-7 text-[14px]">
 
-                    <a href="Home.html" class="text-[#f1f0e8] font-semibold relative">
+                    <a href="index.html" class="text-[#f1f0e8] font-semibold relative">
                         Início
                         <span class="absolute -bottom-[10px] left-0 w-full h-[2px] bg-[#ff7349]"></span>
                     </a>
@@ -72,7 +72,7 @@
                 </nav>
 
                 <!-- Botão -->
-                <a href="#prevencao"
+                <a href="prevencao.html"
                     class="hidden lg:flex items-center gap-3 border border-[#50564e] px-4 py-3 text-sm font-semibold hover:bg-[#1c211d] transition-colors">
                     Como ajudar
                     <span class="text-[#ff7349]">↗</span>
@@ -90,7 +90,7 @@
 
                     <ul tabindex="0"
                         class="dropdown-content menu bg-[#1c211d] border border-[#343933] rounded-none w-52 p-3 shadow-xl">
-                        <li><a href="Home.html">Início</a></li>
+                        <li><a href="index.html">Início</a></li>
                         <li><a href="introducao.html">História</a></li>
                         <li><a href="impactos.html">Impactos</a></li>
                         <li><a href="prevencao.html">Prevenção</a></li>
@@ -324,7 +324,7 @@
                             </div>
 
                             <div class="w-full h-2 bg-[#343933]">
-                                <div class="h-2 w-[61.4%] bg-[#a5a9a0]"></div>
+                                <div class="h-2 w-[61.7%] bg-[#a5a9a0]"></div>
                             </div>
 
                         </div>
@@ -980,6 +980,15 @@
 
                     </div>
 
+                    <div class="mt-8">
+                        <a href="prevencao.html"
+                            class="inline-flex items-center gap-3 border border-[#50564e] px-4 py-3 text-[14px] font-semibold hover:bg-[#1c211d] transition-colors">
+                            Veja todas as medidas de prevenção
+                            <span class="text-[#ff7349]">→</span>
+                        </a>
+                    </div>
+
+
                 </div>
 
             </section>
@@ -1058,12 +1067,12 @@
 
             <div class="max-w-[1440px] mx-auto px-6 md:px-[5%] pt-[60px] pb-7">
 
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-12">
 
                     <!-- Identidade -->
                     <div>
 
-                        <a href="Home.html" class="inline-flex items-center gap-3">
+                        <a href="index.html" class="inline-flex items-center gap-3">
                             <img src="assets/img/Marca.png" alt="Projeto Respiro" class="w-[120px] object-contain">
                         </a>
 
@@ -1105,6 +1114,24 @@
 
                             </div>
 
+                        </div>
+
+                    </div>
+
+
+                    <!-- Páginas do site -->
+                    <div>
+
+                        <p class="text-[12px] font-semibold tracking-[1.2px] text-[#a5a9a0]">
+                            PÁGINAS DO SITE
+                        </p>
+
+                        <div class="flex flex-col gap-3 mt-6 text-[16px]">
+                            <a href="introducao.html" class="hover:text-[#ff7349] transition-colors">História</a>
+                            <a href="impactos.html" class="hover:text-[#ff7349] transition-colors">Impactos</a>
+                            <a href="prevencao.html" class="hover:text-[#ff7349] transition-colors">Prevenção</a>
+                            <a href="aplicativo.html" class="hover:text-[#ff7349] transition-colors">Aplicativo</a>
+                            <a href="story.html#sobre" class="hover:text-[#ff7349] transition-colors">Sobre</a>
                         </div>
 
                     </div>
